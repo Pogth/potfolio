@@ -74,110 +74,200 @@ hoverables.forEach(el => {
 });
 
 // --- 2. Web Audio API Engine ---
-let audioCtx;
-function initAudio() {
-    try {
-        if (!audioCtx) {
-            audioCtx = new (window.AudioContext || window.webkitAudioContext)();
+let hasInteracted = false;
+
+const SoundEngine = {
+    ctx: null,
+
+    // Lazily gets or creates the AudioContext
+    getContext(force = false) {
+        // Only instantiate context if the user has interacted or we are forcing it (direct user gesture)
+        if (!hasInteracted && !force) return null;
+
+        if (force) {
+            hasInteracted = true;
         }
-        if (audioCtx.state === 'suspended') audioCtx.resume();
-    } catch (e) {
-        console.error("Audio init error:", e);
+
+        if (!this.ctx) {
+            try {
+                const AudioContextClass = window.AudioContext || window.webkitAudioContext;
+                if (AudioContextClass) {
+                    this.ctx = new AudioContextClass();
+                }
+            } catch (e) {
+                // Fail silently if Web Audio is unsupported
+            }
+        }
+
+        if (!this.ctx) return null;
+
+        // Resume if suspended, but return context immediately so scheduling isn't blocked
+        if (this.ctx.state === 'suspended') {
+            this.ctx.resume().catch(() => {});
+        }
+        return this.ctx;
+    },
+
+    // Play a creamy typewriter keyboard sound
+    playCreamySwitch() {
+        const context = this.getContext(false);
+        if (!context) return;
+
+        try {
+            const now = context.currentTime;
+
+            // 1. Warm mechanical thock sound (Triangle wave)
+            const osc = context.createOscillator();
+            const gainNode = context.createGain();
+            osc.type = 'triangle';
+            osc.frequency.setValueAtTime(180, now);
+            osc.frequency.exponentialRampToValueAtTime(110, now + 0.04);
+
+            gainNode.gain.setValueAtTime(0.06, now); // Very quiet
+            gainNode.gain.exponentialRampToValueAtTime(0.001, now + 0.04);
+
+            osc.connect(gainNode);
+            gainNode.connect(context.destination);
+
+            // 2. Muffled plastic shell resonance (Filtered noise)
+            const bufferSize = Math.floor(context.sampleRate * 0.025);
+            if (bufferSize > 0) {
+                const buffer = context.createBuffer(1, bufferSize, context.sampleRate);
+                const data = buffer.getChannelData(0);
+                for (let j = 0; j < bufferSize; j++) {
+                    data[j] = Math.random() * 2 - 1;
+                }
+                const noise = context.createBufferSource();
+                noise.buffer = buffer;
+
+                const filter = context.createBiquadFilter();
+                filter.type = 'lowpass';
+                filter.frequency.setValueAtTime(280, now); // Muffled high frequencies
+
+                const noiseGain = context.createGain();
+                noiseGain.gain.setValueAtTime(0.02, now); // Subtle tick texture
+                noiseGain.gain.exponentialRampToValueAtTime(0.001, now + 0.025);
+
+                noise.connect(filter);
+                filter.connect(noiseGain);
+                noiseGain.connect(context.destination);
+
+                noise.start(now);
+                noise.stop(now + 0.025);
+            }
+
+            osc.start(now);
+            osc.stop(now + 0.04);
+        } catch (e) {
+            // Fail silently
+        }
+    },
+
+    // Play a retro glitch click sound
+    playClack() {
+        const context = this.getContext(true); // Always force initialization on direct user click
+        if (!context) return;
+
+        try {
+            const now = context.currentTime;
+
+            // Pulse 1: Short high pitch retro chirp (sine wave)
+            const osc1 = context.createOscillator();
+            const gain1 = context.createGain();
+            osc1.type = 'sine';
+            osc1.frequency.setValueAtTime(1200, now);
+            osc1.frequency.exponentialRampToValueAtTime(400, now + 0.015);
+
+            gain1.gain.setValueAtTime(0.07, now); // Quiet, retro level
+            gain1.gain.exponentialRampToValueAtTime(0.001, now + 0.015);
+
+            osc1.connect(gain1);
+            gain1.connect(context.destination);
+            osc1.start(now);
+            osc1.stop(now + 0.015);
+
+            // Pulse 2: Glitchy double trigger chirp (square wave, slightly delayed)
+            const osc2 = context.createOscillator();
+            const gain2 = context.createGain();
+            osc2.type = 'square';
+            osc2.frequency.setValueAtTime(700, now + 0.01);
+            osc2.frequency.exponentialRampToValueAtTime(150, now + 0.03);
+
+            gain2.gain.setValueAtTime(0.03, now + 0.01);
+            gain2.gain.exponentialRampToValueAtTime(0.001, now + 0.03);
+
+            osc2.connect(gain2);
+            gain2.connect(context.destination);
+            osc2.start(now + 0.01);
+            osc2.stop(now + 0.03);
+        } catch (e) {
+            // Fail silently
+        }
+    },
+
+    // Play a section scroll swoosh sound
+    playSwoosh() {
+        const context = this.getContext(false);
+        if (!context) return;
+
+        try {
+            const bufferSize = Math.floor(context.sampleRate * 0.3);
+            const buffer = context.createBuffer(1, bufferSize, context.sampleRate);
+            const data = buffer.getChannelData(0);
+            for (let i = 0; i < bufferSize; i++) {
+                data[i] = (Math.random() * 2 - 1) * 0.8;
+            }
+
+            const noise = context.createBufferSource();
+            noise.buffer = buffer;
+
+            const filter = context.createBiquadFilter();
+            filter.type = 'lowpass';
+            filter.frequency.setValueAtTime(200, context.currentTime);
+            filter.frequency.exponentialRampToValueAtTime(1500, context.currentTime + 0.1);
+            filter.frequency.exponentialRampToValueAtTime(200, context.currentTime + 0.3);
+
+            const gain = context.createGain();
+            // Richer, more prominent swoosh sound (volume set to 0.5)
+            gain.gain.setValueAtTime(0.001, context.currentTime);
+            gain.gain.exponentialRampToValueAtTime(0.5, context.currentTime + 0.1);
+            gain.gain.exponentialRampToValueAtTime(0.001, context.currentTime + 0.3);
+
+            noise.connect(filter);
+            filter.connect(gain);
+            gain.connect(context.destination);
+
+            noise.start(context.currentTime);
+        } catch (e) {
+            // Fail silently
+        }
+    }
+};
+
+// Global interaction triggers to unlock audio context in the capture phase (before element handlers)
+const unlockAudioEvents = ['mousedown', 'touchstart', 'pointerdown', 'keydown', 'click'];
+function unlockAudioEngine() {
+    hasInteracted = true;
+    const ctx = SoundEngine.getContext(true);
+    // Remove unlock listeners as long as context is successfully instantiated
+    if (ctx) {
+        unlockAudioEvents.forEach(evt => {
+            document.removeEventListener(evt, unlockAudioEngine, { capture: true });
+        });
     }
 }
-
-// Global user interaction to resume audio automatically across ALL devices (including mobile touch)
-['mousedown', 'touchstart', 'pointerdown', 'keydown', 'click'].forEach(evt => {
-    document.addEventListener(evt, () => {
-        if (!audioCtx) initAudio();
-        if (audioCtx && audioCtx.state === 'suspended') {
-            audioCtx.resume();
-        }
-    }, { passive: true });
+unlockAudioEvents.forEach(evt => {
+    document.addEventListener(evt, unlockAudioEngine, { capture: true, passive: true });
 });
 
-function playTick(isBoot = false) {
-    if (!audioCtx) return;
-    // Prevent boot sequence from queuing up hundreds of sounds if suspended
-    if (isBoot && audioCtx.state === 'suspended') return;
-    
-    try {
-        const osc = audioCtx.createOscillator();
-        const gain = audioCtx.createGain();
-        
-        osc.type = 'triangle';
-        // Raised minimum frequency to 100Hz so laptop speakers can actually physically play it!
-        osc.frequency.setValueAtTime(600, audioCtx.currentTime);
-        osc.frequency.exponentialRampToValueAtTime(100, audioCtx.currentTime + 0.05);
-        
-        // Strict setValue -> exponentialRamp ONLY to prevent browser engine bugs
-        gain.gain.setValueAtTime(0.6, audioCtx.currentTime);
-        gain.gain.exponentialRampToValueAtTime(0.001, audioCtx.currentTime + 0.05);
-        
-        osc.connect(gain);
-        gain.connect(audioCtx.destination);
-        osc.start(audioCtx.currentTime);
-        osc.stop(audioCtx.currentTime + 0.05);
-    } catch (e) { console.error(e); }
-}
+// Short-hand helper functions to match callers in other parts of script.js
+function playCreamySwitch() { SoundEngine.playCreamySwitch(); }
+function playClack() { SoundEngine.playClack(); }
+function playSwoosh() { SoundEngine.playSwoosh(); }
 
-function playClack() {
-    if (!audioCtx) return;
-    // Don't block clack if suspended; let the browser queue it for the instant the click unlocks it!
-    try {
-        const osc = audioCtx.createOscillator();
-        const gain = audioCtx.createGain();
-        osc.type = 'square';
-        osc.frequency.setValueAtTime(200, audioCtx.currentTime);
-        osc.frequency.exponentialRampToValueAtTime(50, audioCtx.currentTime + 0.08); // raised floor
-        
-        gain.gain.setValueAtTime(0.25, audioCtx.currentTime);
-        gain.gain.exponentialRampToValueAtTime(0.005, audioCtx.currentTime + 0.08);
-        
-        osc.connect(gain);
-        gain.connect(audioCtx.destination);
-        osc.start(audioCtx.currentTime);
-        osc.stop(audioCtx.currentTime + 0.08);
-    } catch (e) { console.error(e); }
-}
-
-function playSwoosh() {
-    if (!audioCtx || audioCtx.state === 'suspended') return;
-    try {
-        const bufferSize = Math.floor(audioCtx.sampleRate * 0.3); // MUST BE INTEGER
-        const buffer = audioCtx.createBuffer(1, bufferSize, audioCtx.sampleRate);
-        const data = buffer.getChannelData(0);
-        for (let i = 0; i < bufferSize; i++) {
-            // Increased noise volume so it's clearly audible
-            data[i] = (Math.random() * 2 - 1) * 0.8;
-        }
-        const noise = audioCtx.createBufferSource();
-        noise.buffer = buffer;
-        
-        const filter = audioCtx.createBiquadFilter();
-        filter.type = 'lowpass';
-        filter.frequency.setValueAtTime(200, audioCtx.currentTime);
-        filter.frequency.exponentialRampToValueAtTime(1500, audioCtx.currentTime + 0.1);
-        filter.frequency.exponentialRampToValueAtTime(200, audioCtx.currentTime + 0.3);
-        
-        const gain = audioCtx.createGain();
-        // Pure exponential ramps to prevent linear ramp silent dropping
-        gain.gain.setValueAtTime(0.001, audioCtx.currentTime);
-        gain.gain.exponentialRampToValueAtTime(0.15, audioCtx.currentTime + 0.1);
-        gain.gain.exponentialRampToValueAtTime(0.001, audioCtx.currentTime + 0.3);
-        
-        noise.connect(filter);
-        filter.connect(gain);
-        gain.connect(audioCtx.destination);
-        
-        noise.start(audioCtx.currentTime);
-    } catch (e) { console.error(e); }
-}
-
-// Attach audio events to normal UI elements
+// Attach audio events to normal UI elements (only clicks, hover sounds removed)
 hoverables.forEach(el => {
-    el.addEventListener('mouseenter', () => playTick(false));
-    el.addEventListener('mousedown', playClack);
+    el.addEventListener('click', playClack);
 });
 
 // --- Draggable Variables ---
@@ -291,9 +381,6 @@ window.addEventListener('load', () => {
 
     // Start the DVD bounce animation!
     startDvdBounce();
-
-    // Browsers block autoplay audio without interaction.
-    try { initAudio(); } catch(e) {}
     
     const command = "sudo update parth's portfolio";
     const tw = document.getElementById('boot-typewriter');
@@ -301,17 +388,18 @@ window.addEventListener('load', () => {
     let i = 0;
     
     setTimeout(() => {
-        const typingInterval = setInterval(() => {
+        function typeChar() {
             if (i < command.length) {
                 tw.textContent += command.charAt(i);
-                // Play sound every 3rd character (1/3 of keypresses) and skip spaces
-                if (i % 3 === 0 && command.charAt(i) !== ' ') {
-                    playTick(true);
+                // Play creamy switch click sound on every non-space keypress
+                if (command.charAt(i) !== ' ') {
+                    playCreamySwitch();
                 }
                 i++;
+                // Natural typing delay with random human-like variation (average ~120ms)
+                const delay = 90 + Math.random() * 60;
+                setTimeout(typeChar, delay);
             } else {
-                clearInterval(typingInterval);
-                
                 setTimeout(() => {
                     playClack();
                     cursorBlink.style.display = 'none'; 
@@ -427,7 +515,8 @@ window.addEventListener('load', () => {
                     }, 1000); // Show boot output for 1000ms before starting morph
                 }, 340); // Pause briefly after typing before showing boot output
             }
-        }, 40); // Type extremely fast (40ms per character)
+        }
+        typeChar(); // Start typing
     }, 500); // Start typing very quickly (500ms)
 });
 
@@ -796,8 +885,6 @@ if (codeTabs.length > 0 && editorCode && editorLines && editorActiveTitle) {
             // Audio feedback
             if (typeof playClack === 'function') {
                 playClack();
-            } else if (typeof playTick === 'function') {
-                playTick(false);
             }
             
             // Update active states on tabs

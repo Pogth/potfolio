@@ -135,6 +135,7 @@ body.is-collapsed .nav-link {
     margin: 0 auto;
     display: flex;
     align-items: center;
+    gap: 0 !important;
 }
 
 body.is-collapsed #logo-container {
@@ -510,6 +511,7 @@ a[href="#projects"].active-nav-link { color: #90e0ef; }
 a[href="#research"].active-nav-link { color: #f4f482; }
 a[href="#experience"].active-nav-link { color: #ff90e8; }
 a[href="#education"].active-nav-link { color: #a3e635; }
+a[href="#summary"].active-nav-link { color: #fb923c; }
 
 /* NES Controllers Grouping */
 .nes-controller-group {
@@ -835,6 +837,7 @@ a[href="#education"].active-nav-link { color: #a3e635; }
         margin: 0 !important;
         display: flex;
         align-items: center;
+        gap: 0 !important;
     }
 
     #logo-container {
