@@ -1,0 +1,63 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer utilities {
+    .neo-container {
+        @apply mx-auto px-6 md:px-12 xl:px-24;
+    }
+    .neo-card {
+        @apply bg-background border-2 border-foreground rounded-none overflow-hidden relative cursor-none;
+        box-shadow: 6px 6px 0px 0px var(--tw-shadow-color);
+        transition: transform 0.3s cubic-bezier(0.16, 1, 0.3, 1), box-shadow 0.3s ease, background-color 0.2s ease;
+        z-index: 1;
+    }
+    @media (hover: hover) {
+        .neo-card:hover {
+            transform: scale(1.1);
+            box-shadow: 6px 6px 0px 0px var(--tw-shadow-color);
+            z-index: 10;
+        }
+    }
+    .neo-button {
+        @apply inline-flex items-center justify-center gap-2 font-mono font-bold py-3 px-8 border-2 border-foreground uppercase tracking-widest text-sm bg-background text-foreground cursor-none;
+        box-shadow: 6px 6px 0px 0px var(--tw-shadow-color);
+        transition: transform 0.3s cubic-bezier(0.16, 1, 0.3, 1), box-shadow 0.3s ease, background-color 0.2s ease, color 0.2s ease;
+        z-index: 1;
+    }
+    .neo-button:hover {
+        @apply bg-foreground text-background;
+        transition: transform 0.3s cubic-bezier(0.16, 1, 0.3, 1), box-shadow 0.3s ease, background-color 0.2s ease, color 0.2s ease;
+    }
+    @media (hover: hover) {
+        .neo-button:hover {
+            transform: scale(1.1);
+            box-shadow: 6px 6px 0px 0px rgba(255,255,255,0.8);
+            z-index: 10;
+        }
+    }
+    .neo-badge {
+        @apply border border-border font-mono font-bold px-3 py-1 text-xs tracking-widest uppercase bg-background text-foreground;
+    }
+    
+    
+    .shadow-neo-orange { --tw-shadow-color: #ffb86c; }
+    .shadow-neo-pink { --tw-shadow-color: #ff90e8; }
+    .shadow-neo-blue { --tw-shadow-color: #90e0ef; }
+    .shadow-neo-yellow { --tw-shadow-color: #f4f482; }
+    .shadow-neo-green { --tw-shadow-color: #a3e635; }
+    .shadow-neo-white { --tw-shadow-color: #f8f9fa; }
+    
+    
+    .reveal {
+        @apply opacity-0 translate-y-6 blur-[2px] transition-all duration-300;
+        transition-timing-function: cubic-bezier(0.16, 1, 0.3, 1);
+    }
+    .reveal.active {
+        @apply opacity-100 translate-y-0 blur-none;
+    }
+    .delay-100 { transition-delay: 50ms; }
+    .delay-200 { transition-delay: 100ms; }
+    .delay-300 { transition-delay: 150ms; }
+    .delay-400 { transition-delay: 200ms; }
+}

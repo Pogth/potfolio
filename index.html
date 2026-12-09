@@ -5,120 +5,55 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Parth Sharma | AI/ML & Full-Stack Developer</title>
+    <meta name="description" content="Parth Sharma - AI/ML and full-stack developer. Deep learning for medical imaging (IEEE ICAISS 2025), React/Node web apps, internships at IIT Delhi, GIIT Solutions and AFAME Technologies.">
+    <meta property="og:type" content="website">
+    <meta property="og:title" content="Parth Sharma | AI/ML & Full-Stack Developer">
+    <meta property="og:description" content="Deep learning for medical imaging and full-stack web apps. Projects, research, and experience.">
+    <meta name="twitter:card" content="summary">
+    <script type="application/ld+json">
+    {
+        "@context": "https://schema.org",
+        "@type": "Person",
+        "name": "Parth Sharma",
+        "jobTitle": "AI/ML & Full-Stack Developer",
+        "alumniOf": "Sharda University",
+        "knowsAbout": ["Deep Learning", "Computer Vision", "TensorFlow", "Keras", "OpenCV", "React.js", "Node.js", "MongoDB", "Python", "Java", "JavaScript"],
+        "sameAs": ["https://github.com/Pogth", "https://www.linkedin.com/in/pogth/"]
+    }
+    </script>
+    <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' fill='%23111'/%3E%3Ctext x='16' y='24' font-family='monospace' font-weight='900' font-size='22' text-anchor='middle' fill='%23f4f482'%3EP%3C/text%3E%3C/svg%3E">
 
-    <!-- Google Fonts -->
+    
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link
-        href="https://fonts.googleapis.com/css2?family=Caveat:wght@400;700&family=JetBrains+Mono:wght@400;700;800&family=Syne:wght@600;800&display=swap"
-        rel="stylesheet">
+    <!-- Fonts load without blocking first paint; text shows in a fallback font until they arrive. -->
+    <link href="https://fonts.googleapis.com/css2?family=Caveat:wght@400;700&family=JetBrains+Mono:wght@400;700;800&family=Syne:wght@600;800&display=swap" rel="stylesheet" media="print" onload="this.media='all'">
+    <noscript><link href="https://fonts.googleapis.com/css2?family=Caveat:wght@400;700&family=JetBrains+Mono:wght@400;700;800&family=Syne:wght@600;800&display=swap" rel="stylesheet"></noscript>
 
-    <!-- Tailwind CSS CDN -->
-    <script src="https://cdn.tailwindcss.com"></script>
-    <script>
-        tailwind.config = {
-            darkMode: 'class',
-            theme: {
-                extend: {
-                    colors: {
-                        background: '#111111',
-                        foreground: '#f8f9fa',
-                        pink: '#ff90e8',
-                        blue: '#90e0ef',
-                        yellow: '#f4f482',
-                        orange: '#ffb86c',
-                        green: '#a3e635',
-                        border: '#4a4a4a'
-                    }
-                }
-            }
-        }
-    </script>
+    
 
-    <!-- Custom Utilities -->
-    <style type="text/tailwindcss">
-        @layer utilities {
-            .neo-container {
-                @apply mx-auto px-6 md:px-12 xl:px-24;
-            }
-            .neo-card {
-                @apply bg-background border-2 border-foreground rounded-none overflow-hidden relative cursor-none;
-                box-shadow: 6px 6px 0px 0px var(--tw-shadow-color);
-                transition: transform 0.3s cubic-bezier(0.16, 1, 0.3, 1), box-shadow 0.3s ease, background-color 0.2s ease;
-                z-index: 1;
-            }
-            @media (hover: hover) {
-                .neo-card:hover {
-                    transform: scale(1.25);
-                    box-shadow: 6px 6px 0px 0px var(--tw-shadow-color);
-                    z-index: 10;
-                }
-            }
-            .neo-button {
-                @apply inline-flex items-center justify-center gap-2 font-mono font-bold py-3 px-8 border-2 border-foreground uppercase tracking-widest text-sm bg-background text-foreground cursor-none;
-                box-shadow: 6px 6px 0px 0px var(--tw-shadow-color);
-                transition: transform 0.3s cubic-bezier(0.16, 1, 0.3, 1), box-shadow 0.3s ease, background-color 0.2s ease, color 0.2s ease;
-                z-index: 1;
-            }
-            .neo-button:hover {
-                @apply bg-foreground text-background;
-                transition: transform 0.3s cubic-bezier(0.16, 1, 0.3, 1), box-shadow 0.3s ease, background-color 0.2s ease, color 0.2s ease;
-            }
-            @media (hover: hover) {
-                .neo-button:hover {
-                    transform: scale(1.25);
-                    box-shadow: 6px 6px 0px 0px rgba(255,255,255,0.8);
-                    z-index: 10;
-                }
-            }
-            .neo-badge {
-                @apply border border-border font-mono font-bold px-3 py-1 text-xs tracking-widest uppercase bg-background text-foreground;
-            }
-            
-            /* Custom shadow utilities to fix tailwind JIT issues */
-            .shadow-neo-orange { --tw-shadow-color: #ffb86c; }
-            .shadow-neo-pink { --tw-shadow-color: #ff90e8; }
-            .shadow-neo-blue { --tw-shadow-color: #90e0ef; }
-            .shadow-neo-yellow { --tw-shadow-color: #f4f482; }
-            .shadow-neo-green { --tw-shadow-color: #a3e635; }
-            .shadow-neo-white { --tw-shadow-color: #f8f9fa; }
-            
-            /* Scroll Reveal Classes (Snappy Native App Feel) */
-            .reveal {
-                @apply opacity-0 translate-y-6 blur-[2px] transition-all duration-300;
-                transition-timing-function: cubic-bezier(0.16, 1, 0.3, 1);
-            }
-            .reveal.active {
-                @apply opacity-100 translate-y-0 blur-none;
-            }
-            .delay-100 { transition-delay: 50ms; }
-            .delay-200 { transition-delay: 100ms; }
-            .delay-300 { transition-delay: 150ms; }
-            .delay-400 { transition-delay: 200ms; }
-        }
-    </style>
+    
+    <script src="https://cdn.jsdelivr.net/npm/page-flip/dist/js/page-flip.browser.js" defer></script>
 
-    <!-- PageFlip Library for Research Flipbook -->
-    <script src="https://cdn.jsdelivr.net/npm/page-flip/dist/js/page-flip.browser.js"></script>
-
-    <link rel="stylesheet" href="style.css?v=23">
-    <script src="script.js?v=23" defer></script>
+    <link rel="stylesheet" href="style.css?v=25">
+    <script src="script.js?v=25" defer></script>
+    <link rel="stylesheet" href="tailwind.css?v=25">
 </head>
 
 <body class="font-sans dot-grid-bg selection:bg-orange selection:text-background h-screen overflow-hidden">
 
-    <!-- Custom Cursor -->
+    
     <div id="custom-cursor"></div>
 
-    <!-- Mac Terminal Boot Sequence Overlay -->
+    
     <div id="mac-boot-screen"
         class="fixed inset-0 z-[100] bg-background dot-grid-bg flex flex-col justify-center items-center p-6 transition-opacity duration-500">
 
-        <!-- The Terminal Window -->
+        
         <div id="terminal-trigger"
             class="w-full max-w-2xl rounded-xl overflow-hidden border-2 border-border shadow-neo-white bg-[#0a0a0a] relative hoverable group cursor-none crt-scanlines crt-flicker">
 
-            <!-- Terminal Header -->
+            
             <div id="terminal-header" class="flex items-center px-4 py-3 border-b-2 border-border bg-[#151515]"
                 style="cursor: grab;">
                 <div class="flex space-x-2 flex-shrink-0">
@@ -128,10 +63,10 @@
                 </div>
                 <div class="flex-1 text-center font-mono text-[10px] md:text-xs text-gray-500 select-none tracking-widest uppercase"
                     id="boot-terminal-title">bash - guest@parth - 80x24</div>
-                <div class="w-12 flex-shrink-0"></div> <!-- Spacer to balance dots -->
+                <div class="w-12 flex-shrink-0"></div> 
             </div>
 
-            <!-- Terminal Body -->
+            
             <div id="boot-terminal-body"
                 class="p-6 md:p-8 font-mono text-sm md:text-lg h-64 md:h-80 overflow-y-auto flex flex-col">
                 <p class="mb-2 text-foreground">
@@ -141,9 +76,9 @@
                 <div id="boot-terminal-output" class="hidden flex-col gap-2 mt-2"></div>
             </div>
 
-            <!-- Editor View (Shown during transition) -->
+            
             <div id="boot-editor-view" class="hidden flex-col flex-grow text-left">
-                <!-- IDE Tabs -->
+                
                 <div
                     class="flex border-b border-border bg-[#0f0f0f] text-[10px] md:text-xs text-gray-500 overflow-x-auto select-none">
                     <div
@@ -163,7 +98,7 @@
                     </div>
                 </div>
 
-                <!-- IDE Code Body -->
+                
                 <div
                     class="p-4 md:p-6 text-xs md:text-sm h-60 overflow-y-auto flex bg-[#070707] relative leading-relaxed">
                     <div
@@ -178,7 +113,7 @@
 };</code></pre>
                 </div>
 
-                <!-- IDE Specialties Sub-Panels -->
+                
                 <div
                     class="grid grid-cols-3 border-t-2 border-border text-center bg-[#0a0a0a] divide-x border-collapse overflow-hidden">
                     <div class="p-3 md:p-4">
@@ -195,7 +130,7 @@
                     </div>
                 </div>
 
-                <!-- IDE Status List -->
+                
                 <div
                     class="p-4 border-t border-border bg-[#0c0c0c] flex flex-col gap-2 font-mono text-[10px] md:text-xs text-gray-400 select-none">
                     <div class="flex items-start gap-2.5">
@@ -212,7 +147,7 @@
                     </div>
                 </div>
 
-                <!-- IDE Footer / Statusbar -->
+                
                 <div
                     class="flex items-center justify-between px-4 py-2 border-t-2 border-border bg-[#151515] select-none text-[9px] md:text-[10px] text-gray-500">
                     <div class="flex items-center gap-1.5">
@@ -226,15 +161,26 @@
             </div>
         </div>
 
-        <!-- Draggable Hint -->
+        
         <div
             class="absolute bottom-6 right-6 md:bottom-12 md:right-12 font-['Caveat'] text-xl md:text-3xl text-gray-300 lowercase opacity-0 animate-subtle-fade text-right select-none pointer-events-none">
             (increase audio for best effects)
         </div>
+
+        <button id="boot-skip-btn" type="button"
+            class="absolute bottom-6 left-6 md:bottom-12 md:left-12 neo-button hoverable !py-2 !px-4 text-xs font-mono font-bold uppercase tracking-widest bg-[#111111] shadow-neo-white">
+            Skip intro <span class="text-gray-400">[esc]</span>
+        </button>
     </div>
 
-    <!-- Collapse Button -->
-    <button id="sidebar-collapse-btn"
+    <button id="sound-toggle" type="button" aria-pressed="false" aria-label="Mute sound effects" title="Mute sound effects"
+        class="fixed bottom-20 right-3 md:bottom-auto md:top-4 md:right-4 z-[101] w-10 h-10 flex items-center justify-center bg-[#111111] border-2 border-border text-foreground hover:border-orange hover:text-orange transition-colors shadow-neo-white hoverable">
+        <svg class="sound-on-icon" xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M11 5 6 9H2v6h4l5 4z"/><path d="M15.5 8.5a5 5 0 0 1 0 7"/><path d="M19 5a10 10 0 0 1 0 14"/></svg>
+        <svg class="sound-off-icon hidden" xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M11 5 6 9H2v6h4l5 4z"/><path d="m22 9-6 6"/><path d="m16 9 6 6"/></svg>
+    </button>
+
+    
+    <button id="sidebar-collapse-btn" type="button" aria-label="Collapse sidebar" aria-expanded="true"
         class="hidden md:flex fixed top-6 w-8 h-8 items-center justify-center bg-background border-2 border-border text-foreground hover:border-orange hover:text-orange transition-colors duration-200 rounded-full z-[61] cursor-none shadow-neo-white collapse-btn-pos opacity-0 transition-opacity">
         <svg id="sidebar-arrow" xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24"
             fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"
@@ -243,22 +189,22 @@
         </svg>
     </button>
 
-    <!-- Sidebar Navigation (Desktop) / Collapsed Navigation (Mobile) -->
+    
     <nav id="sidebar"
         class="fixed top-0 left-0 z-50 bg-background/80 backdrop-blur-md transition-colors duration-500 flex flex-col justify-between desktop-sidebar opacity-0">
 
-        <!-- Resize Handle Removed -->
+        
 
         <div
             class="p-6 sidebar-inner flex flex-col justify-between items-center md:items-start w-full h-full transition-all duration-300">
-            <a href="#home" id="logo-container"
+            <a href="#home" id="logo-container" aria-label="Parth Sharma, home"
                 class="flex items-center text-5xl font-mono font-black tracking-tighter hoverable transition-colors duration-1000 text-orange">
                 <span id="logo-text"></span><span class="animate-blink">_</span>
             </a>
 
             <div
                 class="flex flex-col gap-6 md:gap-10 font-mono font-bold text-base tracking-widest uppercase flex-1 justify-center w-full">
-                <a href="#home"
+                <a href="#home" aria-label="Home"
                     class="nav-link flex items-center gap-5 hover:text-white transition-colors hoverable group">
                     <svg class="w-7 h-7 flex-shrink-0" xmlns="http://www.w3.org/2000/svg" width="24" height="24"
                         viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"
@@ -268,7 +214,7 @@
                     </svg>
                     <span class="nav-text whitespace-nowrap">Home</span>
                 </a>
-                <a href="#about"
+                <a href="#about" aria-label="About"
                     class="nav-link flex items-center gap-5 hover:text-orange transition-colors hoverable group">
                     <svg class="w-7 h-7 flex-shrink-0" xmlns="http://www.w3.org/2000/svg" width="24" height="24"
                         viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"
@@ -278,7 +224,7 @@
                     </svg>
                     <span class="nav-text whitespace-nowrap">About</span>
                 </a>
-                <a href="#projects"
+                <a href="#projects" aria-label="Projects"
                     class="nav-link flex items-center gap-5 hover:text-blue transition-colors hoverable group">
                     <svg class="w-7 h-7 flex-shrink-0" xmlns="http://www.w3.org/2000/svg" width="24" height="24"
                         viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"
@@ -288,7 +234,7 @@
                     </svg>
                     <span class="nav-text whitespace-nowrap">Projects</span>
                 </a>
-                <a href="#research"
+                <a href="#research" aria-label="Research"
                     class="nav-link flex items-center gap-5 hover:text-yellow transition-colors hoverable group">
                     <svg class="w-7 h-7 flex-shrink-0" xmlns="http://www.w3.org/2000/svg" width="24" height="24"
                         viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"
@@ -301,7 +247,7 @@
                     </svg>
                     <span class="nav-text whitespace-nowrap">Research</span>
                 </a>
-                <a href="#experience"
+                <a href="#experience" aria-label="Experience"
                     class="nav-link flex items-center gap-5 hover:text-pink transition-colors hoverable group">
                     <svg class="w-7 h-7 flex-shrink-0" xmlns="http://www.w3.org/2000/svg" width="24" height="24"
                         viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"
@@ -311,7 +257,7 @@
                     </svg>
                     <span class="nav-text whitespace-nowrap">Experience</span>
                 </a>
-                <a href="#education"
+                <a href="#education" aria-label="Education"
                     class="nav-link flex items-center gap-5 hover:text-green transition-colors hoverable group">
                     <svg class="w-7 h-7 flex-shrink-0" xmlns="http://www.w3.org/2000/svg" width="24" height="24"
                         viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"
@@ -321,7 +267,7 @@
                     </svg>
                     <span class="nav-text whitespace-nowrap">Education</span>
                 </a>
-                <a href="#summary"
+                <a href="#summary" aria-label="Summary"
                     class="nav-link flex items-center gap-5 hover:text-[#fb923c] transition-colors hoverable group">
                     <svg class="w-7 h-7 flex-shrink-0" xmlns="http://www.w3.org/2000/svg" width="24" height="24"
                         viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"
@@ -340,38 +286,38 @@
         </div>
     </nav>
 
-    <!-- Main Portfolio (Hidden until boot completes) -->
+    
     <div id="horizontal-scroll-wrapper" class="opacity-0 transition-opacity duration-1000 horizontal-scroll-wrapper">
-        <!-- Spacer to offset the fixed sidebar on Desktop -->
+        
         <div class="hidden md:block flex-shrink-0 h-full desktop-spacer"></div>
 
-        <!-- Hero Section -->
+        
         <section id="home" class="horizontal-section neo-container flex flex-col justify-center relative">
             <div class="grid lg:grid-cols-12 gap-12 items-center w-full my-auto pb-16 min-w-0">
-                <!-- Left Column: Hero Text -->
+                
                 <div class="lg:col-span-7 flex flex-col justify-center min-w-0">
 
-                    <!-- Arcade and Dialogue Box -->
+                    
                     <div class="flex items-center gap-6 mb-6 reveal">
-                        <!-- Arcade Machine (Minimalist white outline) -->
+                        
                         <div
                             class="relative w-16 md:w-20 h-28 md:h-32 hoverable arcade-machine group cursor-none flex-shrink-0">
                             <svg viewBox="0 0 80 120" class="w-full h-full" fill="none" stroke="currentColor"
                                 stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="color: #f8f9fa;">
-                                <!-- Main Cabinet Body -->
+                                
                                 <path d="M 12,22 L 28,2 L 52,2 L 68,22 L 68,58 L 58,64 L 58,118 L 12,118 Z" />
 
-                                <!-- Marquee Panel -->
+                                
                                 <line x1="12" y1="22" x2="68" y2="22" stroke-width="1.5" opacity="0.5" />
                                 <text x="40" y="14" font-family="monospace" font-size="6" font-weight="bold"
                                     fill="currentColor" text-anchor="middle" stroke="none" opacity="0.8">PARTH_</text>
 
-                                <!-- Screen Bezel -->
+                                
                                 <rect x="20" y="26" width="40" height="28" rx="1" stroke-width="1.5" />
-                                <!-- Screen inner -->
+                                
                                 <rect x="23" y="29" width="34" height="22" rx="0" fill="rgba(248,249,250,0.04)"
                                     stroke-width="1" opacity="0.6" />
-                                <!-- Screen glow dots (subtle) -->
+                                
                                 <circle cx="32" cy="38" r="1.5" fill="currentColor" class="animate-pulse" stroke="none"
                                     opacity="0.7" />
                                 <circle cx="40" cy="35" r="1" fill="currentColor" class="animate-pulse" stroke="none"
@@ -379,37 +325,37 @@
                                 <circle cx="48" cy="40" r="1.5" fill="currentColor" class="animate-[ping_2s_infinite]"
                                     stroke="none" opacity="0.4" />
 
-                                <!-- Control Deck -->
+                                
                                 <path d="M 14,58 L 68,58 L 68,64 L 14,64 Z" stroke-width="1.5" />
-                                <!-- Joystick -->
+                                
                                 <line x1="30" y1="58" x2="30" y2="50" stroke-width="2" />
                                 <circle cx="30" cy="49" r="3" fill="rgba(248,249,250,0.1)" stroke-width="1.5"
                                     class="group-hover:animate-bounce" />
-                                <!-- Action Buttons -->
+                                
                                 <circle cx="46" cy="59" r="2" fill="rgba(248,249,250,0.15)" stroke-width="1.5" />
                                 <circle cx="52" cy="57" r="2" fill="rgba(248,249,250,0.15)" stroke-width="1.5" />
                                 <circle cx="58" cy="59" r="2" fill="rgba(248,249,250,0.15)" stroke-width="1.5" />
 
-                                <!-- Cabinet Lower Body -->
+                                
                                 <line x1="12" y1="64" x2="12" y2="118" stroke-width="1.5" />
                                 <line x1="58" y1="64" x2="58" y2="118" stroke-width="1.5" />
-                                <!-- Coin slot -->
+                                
                                 <rect x="32" y="80" width="14" height="4" rx="2" fill="rgba(248,249,250,0.1)"
                                     stroke-width="1" />
-                                <!-- Speaker grill lines -->
+                                
                                 <line x1="20" y1="95" x2="50" y2="95" stroke-width="1" opacity="0.3" />
                                 <line x1="20" y1="99" x2="50" y2="99" stroke-width="1" opacity="0.3" />
                                 <line x1="20" y1="103" x2="50" y2="103" stroke-width="1" opacity="0.3" />
-                                <!-- Base feet -->
+                                
                                 <line x1="14" y1="118" x2="8" y2="118" stroke-width="2" />
                                 <line x1="56" y1="118" x2="62" y2="118" stroke-width="2" />
                             </svg>
                         </div>
 
-                        <!-- Dialogue Box -->
+                        
                         <div
                             class="relative bg-background border-2 border-foreground p-4 md:p-5 shadow-neo-pink hoverable dialogue-box cursor-none crt-scanlines">
-                            <!-- Tail pointing left -->
+                            
                             <div
                                 class="absolute top-1/2 -left-[10px] w-0 h-0 border-y-[8px] border-y-transparent border-r-[10px] border-r-foreground transform -translate-y-1/2">
                             </div>
@@ -433,7 +379,7 @@
                     </p>
 
                     <div class="flex flex-col sm:flex-row gap-6 reveal delay-200">
-                        <a href="https://github.com/Pogth" target="_blank"
+                        <a href="https://github.com/Pogth" target="_blank" rel="noopener noreferrer"
                             class="neo-button hoverable shadow-neo-white">
                             <svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24"
                                 fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"
@@ -444,7 +390,7 @@
                             </svg>
                             GITHUB
                         </a>
-                        <a href="https://www.linkedin.com/in/pogth/" target="_blank"
+                        <a href="https://www.linkedin.com/in/pogth/" target="_blank" rel="noopener noreferrer"
                             class="neo-button hoverable !border-blue !text-blue hover:!bg-blue hover:!text-background shadow-neo-blue">
                             <svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24"
                                 fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"
@@ -470,24 +416,24 @@
                     </div>
                 </div>
 
-                <!-- Right Column: Interactive Code Editor -->
+                
                 <div class="lg:col-span-5 w-full flex justify-center reveal delay-300 min-w-0">
                     <div id="code-editor-trigger"
                         class="w-full max-w-lg code-editor-card rounded-none border-2 border-border shadow-neo-white bg-[#0a0a0a] relative hoverable group crt-scanlines overflow-hidden flex flex-col font-mono">
-                        <!-- IDE Header / Titlebar -->
+                        
                         <div class="flex items-center px-4 py-3 border-b-2 border-border bg-[#151515] select-none">
                             <div class="flex space-x-2 flex-shrink-0">
                                 <div class="w-3 h-3 rounded-full bg-[#ff5f56] border border-black/20"></div>
                                 <div class="w-3 h-3 rounded-full bg-[#ffbd2e] border border-black/20"></div>
                                 <div class="w-3 h-3 rounded-full bg-[#27c93f] border border-black/20"></div>
                             </div>
-                            <!-- Active File Name Center -->
+                            
                             <div class="flex-1 text-center font-mono text-[10px] md:text-xs text-gray-500 tracking-widest uppercase"
                                 id="editor-active-file-title">parth.ts</div>
                             <div class="w-8"></div>
                         </div>
 
-                        <!-- IDE Tabs -->
+                        
                         <div
                             class="flex border-b border-border bg-[#0f0f0f] text-[10px] md:text-xs text-gray-500 overflow-x-auto select-none">
                             <button
@@ -510,15 +456,15 @@
                             </button>
                         </div>
 
-                        <!-- IDE Code Body -->
+                        
                         <div
                             class="p-4 md:p-6 text-xs md:text-sm h-60 overflow-y-auto flex bg-[#070707] relative leading-relaxed">
-                            <!-- Line Numbers -->
+                            
                             <div class="flex flex-col text-gray-600 select-none text-right pr-4 border-r border-border/30 mr-4 font-mono w-6"
                                 id="editor-line-numbers">
                                 <span>1</span><span>2</span><span>3</span><span>4</span><span>5</span><span>6</span><span>7</span><span>8</span>
                             </div>
-                            <!-- Actual Highlighted Code Container -->
+                            
                             <pre class="flex-1 overflow-x-auto whitespace-pre font-mono text-gray-300"
                                 id="editor-code-content"><code class="language-typescript"><span class="text-pink">export</span> <span class="text-pink">const</span> <span class="text-blue">developer</span> = {
     name: <span class="text-green">"Parth Sharma"</span>,
@@ -528,7 +474,7 @@
 };</code></pre>
                         </div>
 
-                        <!-- IDE Specialties Sub-Panels (AI/ML, DEV, OPS) -->
+                        
                         <div
                             class="grid grid-cols-3 border-t-2 border-border text-center bg-[#0a0a0a] divide-x border-collapse overflow-hidden">
                             <div class="p-3 md:p-4 hover:bg-[#121212] transition-colors">
@@ -545,7 +491,7 @@
                             </div>
                         </div>
 
-                        <!-- IDE Status List -->
+                        
                         <div
                             class="p-4 border-t border-border bg-[#0c0c0c] flex flex-col gap-2 font-mono text-[10px] md:text-xs text-gray-400 select-none">
                             <div class="flex items-start gap-2.5">
@@ -562,7 +508,7 @@
                             </div>
                         </div>
 
-                        <!-- IDE Footer / Statusbar -->
+                        
                         <div
                             class="flex items-center justify-between px-4 py-2 border-t-2 border-border bg-[#151515] select-none text-[9px] md:text-[10px] text-gray-500">
                             <div class="flex items-center gap-1.5">
@@ -584,11 +530,11 @@
                 </div>
             </div>
 
-            <!-- Marquee Skills Section -->
+            
             <div
                 class="absolute bottom-0 left-0 w-full flex items-center border-t-2 border-border marquee-wrapper reveal delay-400">
                 <div class="marquee-content">
-                    <!-- Double content for infinite loop -->
+                    
                     <div class="flex">
                         <span class="marquee-item hoverable">Python</span>
                         <span class="marquee-item hoverable animate-glitch-fast text-pink">ReactJS</span>
@@ -598,6 +544,12 @@
                         <span class="marquee-item hoverable animate-glitch text-blue">Tailwind</span>
                         <span class="marquee-item hoverable">TensorFlow</span>
                         <span class="marquee-item hoverable text-green">MongoDB</span>
+                        <span class="marquee-item hoverable">Java</span>
+                        <span class="marquee-item hoverable text-yellow">Keras</span>
+                        <span class="marquee-item hoverable">Scikit-learn</span>
+                        <span class="marquee-item hoverable text-pink">Pandas</span>
+                        <span class="marquee-item hoverable">Figma</span>
+                        <span class="marquee-item hoverable text-blue">Vercel</span>
 
                         <span class="marquee-item hoverable">Python</span>
                         <span class="marquee-item hoverable animate-glitch-fast text-pink">ReactJS</span>
@@ -607,12 +559,18 @@
                         <span class="marquee-item hoverable animate-glitch text-blue">Tailwind</span>
                         <span class="marquee-item hoverable">TensorFlow</span>
                         <span class="marquee-item hoverable text-green">MongoDB</span>
+                        <span class="marquee-item hoverable">Java</span>
+                        <span class="marquee-item hoverable text-yellow">Keras</span>
+                        <span class="marquee-item hoverable">Scikit-learn</span>
+                        <span class="marquee-item hoverable text-pink">Pandas</span>
+                        <span class="marquee-item hoverable">Figma</span>
+                        <span class="marquee-item hoverable text-blue">Vercel</span>
                     </div>
                 </div>
             </div>
         </section>
 
-        <!-- About & Stats Section -->
+        
         <section id="about"
             class="horizontal-section neo-container flex flex-col justify-center border-l-2 border-border">
             <div class="flex items-center gap-4 mb-12 reveal">
@@ -648,12 +606,12 @@ imaging, I strive for efficiency, accuracy, and impact.
                 </div>
 
                 <div class="flex overflow-x-auto pb-4 gap-6 scroll-smooth snap-x snap-mandatory md:grid md:grid-cols-2 md:overflow-visible md:pb-0 md:gap-6 min-w-0 scrollbar-hide reveal delay-200">
-                    <!-- Stat Card 1: Projects -->
+                    
                     <div class="tv-casing tilt-card hoverable shadow-neo-blue group relative aspect-[4/3] flex-shrink-0 w-[78vw] max-w-[280px] snap-center md:w-auto md:max-w-none min-w-0"
                         style="--theme-color: #90e0ef;">
                         <a href="#projects" class="absolute inset-0 z-30 cursor-none" aria-label="Go to Projects"></a>
                         <div class="tv-inner-casing flex h-full w-full relative">
-                            <!-- Screen -->
+                            
                             <div class="tv-screen-container relative flex-grow flex">
                                 <div
                                     class="tv-screen relative h-full w-full overflow-hidden p-4 md:p-6 flex flex-col justify-center items-center">
@@ -681,7 +639,7 @@ imaging, I strive for efficiency, accuracy, and impact.
                                     <div class="absolute inset-0 crt-scanlines pointer-events-none z-20"></div>
                                 </div>
                             </div>
-                            <!-- Control Panel -->
+                            
                             <div
                                 class="tv-control-panel w-12 md:w-16 flex-shrink-0 flex flex-col justify-between items-center py-4">
                                 <div class="flex flex-col gap-3 w-full items-center">
@@ -704,7 +662,7 @@ imaging, I strive for efficiency, accuracy, and impact.
                                 </div>
                             </div>
 
-                            <!-- Large Dangling Controller & Wire -->
+                            
                             <svg class="dangling-wire hidden lg:block" style="height: 1px;">
                                 <path d="M 40,0 C -60,100 -80,360 120,320" />
                             </svg>
@@ -722,12 +680,12 @@ imaging, I strive for efficiency, accuracy, and impact.
                             </div>
                         </div>
                     </div>
-                    <!-- Stat Card 2: Research -->
+                    
                     <div class="tv-casing tilt-card hoverable shadow-neo-yellow transform lg:translate-y-8 group relative aspect-[4/3] flex-shrink-0 w-[78vw] max-w-[280px] snap-center md:w-auto md:max-w-none min-w-0"
                         style="--theme-color: #f4f482;">
                         <a href="#research" class="absolute inset-0 z-30 cursor-none" aria-label="Go to Research"></a>
                         <div class="tv-inner-casing flex h-full w-full relative">
-                            <!-- Screen -->
+                            
                             <div class="tv-screen-container relative flex-grow flex">
                                 <div
                                     class="tv-screen relative h-full w-full overflow-hidden p-4 md:p-6 flex flex-col justify-center items-center">
@@ -754,7 +712,7 @@ imaging, I strive for efficiency, accuracy, and impact.
                                     <div class="absolute inset-0 crt-scanlines pointer-events-none z-20"></div>
                                 </div>
                             </div>
-                            <!-- Control Panel -->
+                            
                             <div
                                 class="tv-control-panel w-12 md:w-16 flex-shrink-0 flex flex-col justify-between items-center py-4">
                                 <div class="flex flex-col gap-3 w-full items-center">
@@ -777,7 +735,7 @@ imaging, I strive for efficiency, accuracy, and impact.
                                 </div>
                             </div>
 
-                            <!-- Large Dangling Controller & Wire -->
+                            
                             <svg class="dangling-wire hidden lg:block" style="height: 1px;">
                                 <path d="M 90,0 C 180,100 180,360 140,320" />
                             </svg>
@@ -795,13 +753,13 @@ imaging, I strive for efficiency, accuracy, and impact.
                             </div>
                         </div>
                     </div>
-                    <!-- Stat Card 3: Internship -->
+                    
                     <div class="tv-casing tilt-card hoverable shadow-neo-pink group relative aspect-[4/3] flex-shrink-0 w-[78vw] max-w-[280px] snap-center md:w-auto md:max-w-none min-w-0"
                         style="--theme-color: #ff90e8;">
                         <a href="#experience" class="absolute inset-0 z-30 cursor-none"
                             aria-label="Go to Experience"></a>
                         <div class="tv-inner-casing flex h-full w-full relative">
-                            <!-- Screen -->
+                            
                             <div class="tv-screen-container relative flex-grow flex">
                                 <div
                                     class="tv-screen relative h-full w-full overflow-hidden p-4 md:p-6 flex flex-col justify-center items-center">
@@ -829,7 +787,7 @@ imaging, I strive for efficiency, accuracy, and impact.
                                     <div class="absolute inset-0 crt-scanlines pointer-events-none z-20"></div>
                                 </div>
                             </div>
-                            <!-- Control Panel -->
+                            
                             <div
                                 class="tv-control-panel w-12 md:w-16 flex-shrink-0 flex flex-col justify-between items-center py-4">
                                 <div class="flex flex-col gap-3 w-full items-center">
@@ -852,7 +810,7 @@ imaging, I strive for efficiency, accuracy, and impact.
                                 </div>
                             </div>
 
-                            <!-- Large Dangling Controller & Wire -->
+                            
                             <svg class="dangling-wire hidden lg:block" style="height: 1px;">
                                 <path d="M 40,0 C 40,40 20,80 20,55" />
                             </svg>
@@ -869,12 +827,12 @@ imaging, I strive for efficiency, accuracy, and impact.
                             </div>
                         </div>
                     </div>
-                    <!-- Stat Card 4: CGPA -->
+                    
                     <div class="tv-casing tilt-card hoverable shadow-neo-green transform lg:translate-y-8 group relative aspect-[4/3] flex-shrink-0 w-[78vw] max-w-[280px] snap-center md:w-auto md:max-w-none min-w-0"
                         style="--theme-color: #a3e635;">
                         <a href="#education" class="absolute inset-0 z-30 cursor-none" aria-label="Go to Education"></a>
                         <div class="tv-inner-casing flex h-full w-full relative">
-                            <!-- Screen -->
+                            
                             <div class="tv-screen-container relative flex-grow flex">
                                 <div
                                     class="tv-screen relative h-full w-full overflow-hidden p-4 md:p-6 flex flex-col justify-center items-center">
@@ -903,7 +861,7 @@ imaging, I strive for efficiency, accuracy, and impact.
                                     <div class="absolute inset-0 crt-scanlines pointer-events-none z-20"></div>
                                 </div>
                             </div>
-                            <!-- Control Panel -->
+                            
                             <div
                                 class="tv-control-panel w-12 md:w-16 flex-shrink-0 flex flex-col justify-between items-center py-4">
                                 <div class="flex flex-col gap-3 w-full items-center">
@@ -926,7 +884,7 @@ imaging, I strive for efficiency, accuracy, and impact.
                                 </div>
                             </div>
 
-                            <!-- Large Dangling Controller & Wire -->
+                            
                             <svg class="dangling-wire hidden lg:block" style="height: 1px;">
                                 <path d="M 40,0 C 40,30 15,65 15,45" />
                             </svg>
@@ -948,7 +906,7 @@ imaging, I strive for efficiency, accuracy, and impact.
             </div>
         </section>
 
-        <!-- Projects Section -->
+        
         <section id="projects"
             class="horizontal-section neo-container flex flex-col justify-center border-l-2 border-border">
             <div class="flex items-center gap-4 mb-8 reveal">
@@ -966,7 +924,7 @@ imaging, I strive for efficiency, accuracy, and impact.
             </div>
 
             <div class="flex overflow-x-auto pb-6 gap-6 scroll-smooth snap-x snap-mandatory md:grid md:grid-cols-2 md:overflow-visible md:pb-0 md:gap-8 min-w-0 scrollbar-hide reveal delay-100" style="perspective: 1200px;">
-                <!-- Project 1 -->
+                
                 <a href="projects/skin-disease.html" class="project-card-link flex-shrink-0 w-[82vw] max-w-[320px] snap-center md:w-auto md:max-w-none min-w-0">
                     <div
                         class="neo-card project-card hoverable shadow-neo-pink p-8 reveal flex flex-col h-full group hover:bg-[#1a0b10] transition-colors">
@@ -981,6 +939,7 @@ imaging, I strive for efficiency, accuracy, and impact.
                         </div>
                         <h3 class="text-3xl font-black mb-4 uppercase leading-none group-hover:animate-glitch-fast">Skin
                             Disease Classification</h3>
+                        <div class="project-metrics text-pink mb-4" aria-label="Key results"><span class="project-metric">89% accuracy</span><span class="project-metric">10K+ images</span><span class="project-metric">7 classes</span></div>
                         <p class="font-mono text-sm text-gray-400 mb-6 line-clamp-3">Trained a 7-class skin lesion
                             classifier on the HAM10000 dataset using transfer learning. Deployed for real-time inference
                             via
@@ -999,7 +958,7 @@ imaging, I strive for efficiency, accuracy, and impact.
                     </div>
                 </a>
 
-                <!-- Project 2 -->
+                
                 <a href="projects/diabetic-foot.html" class="project-card-link flex-shrink-0 w-[82vw] max-w-[320px] snap-center md:w-auto md:max-w-none min-w-0">
                     <div
                         class="neo-card project-card hoverable shadow-neo-blue p-8 reveal delay-100 flex flex-col h-full group hover:bg-[#0b121a] transition-colors">
@@ -1017,6 +976,7 @@ imaging, I strive for efficiency, accuracy, and impact.
                         <h3 class="text-3xl font-black mb-4 uppercase leading-none group-hover:animate-glitch-fast">
                             Diabetic
                             Foot Ulcer Classifier</h3>
+                        <div class="project-metrics text-blue mb-4" aria-label="Key results"><span class="project-metric">92% precision</span><span class="project-metric">5 grade levels</span></div>
                         <p class="font-mono text-sm text-gray-400 mb-6 line-clamp-3">CNN-based image classification
                             system
                             for automated detection and grading of diabetic foot ulcers with preprocessing for model
@@ -1035,7 +995,7 @@ imaging, I strive for efficiency, accuracy, and impact.
                     </div>
                 </a>
 
-                <!-- Project 3 -->
+                
                 <a href="projects/doctor-appointment.html" class="project-card-link flex-shrink-0 w-[82vw] max-w-[320px] snap-center md:w-auto md:max-w-none min-w-0">
                     <div
                         class="neo-card project-card hoverable shadow-neo-yellow p-8 reveal flex flex-col h-full group hover:bg-[#1a180b] transition-colors">
@@ -1054,6 +1014,7 @@ imaging, I strive for efficiency, accuracy, and impact.
                         <h3 class="text-3xl font-black mb-4 uppercase leading-none group-hover:animate-glitch-fast">
                             Doctor
                             Appointment System</h3>
+                        <div class="project-metrics text-yellow mb-4" aria-label="Key results"><span class="project-metric">3 user roles</span><span class="project-metric">JWT auth</span></div>
                         <p class="font-mono text-sm text-gray-400 mb-6 line-clamp-3">Full-stack platform with JWT
                             authentication, dynamic dashboards for roles, and robust appointment lifecycle logic.</p>
                         <div class="flex flex-wrap gap-2 mt-auto">
@@ -1070,7 +1031,7 @@ imaging, I strive for efficiency, accuracy, and impact.
                     </div>
                 </a>
 
-                <!-- Project 4 -->
+                
                 <a href="projects/chat-app.html" class="project-card-link flex-shrink-0 w-[82vw] max-w-[320px] snap-center md:w-auto md:max-w-none min-w-0">
                     <div
                         class="neo-card project-card hoverable shadow-neo-green p-8 reveal delay-100 flex flex-col h-full group hover:bg-[#0b1a12] transition-colors">
@@ -1085,6 +1046,7 @@ imaging, I strive for efficiency, accuracy, and impact.
                         </div>
                         <h3 class="text-3xl font-black mb-4 uppercase leading-none group-hover:animate-glitch-fast">
                             Real-Time Chat App</h3>
+                        <div class="project-metrics text-green mb-4" aria-label="Key results"><span class="project-metric">&lt;50ms latency</span><span class="project-metric">group chats</span></div>
                         <p class="font-mono text-sm text-gray-400 mb-6 line-clamp-3">Bidirectional messaging system
                             supporting private and group chats, scalable WebSocket events, and persistent storage.</p>
                         <div class="flex flex-wrap gap-2 mt-auto">
@@ -1102,7 +1064,7 @@ imaging, I strive for efficiency, accuracy, and impact.
             </div>
         </section>
 
-        <!-- Research Highlight -->
+        
         <section id="research"
             class="horizontal-section neo-container flex flex-col justify-center border-l-2 border-border">
             <div class="flex items-center gap-4 mb-16 reveal">
@@ -1112,11 +1074,11 @@ imaging, I strive for efficiency, accuracy, and impact.
                 <div class="flex-1 border-t border-border"></div>
             </div>
 
-            <!-- Flipbook Container -->
+            
             <div
                 class="reveal w-full flex justify-center relative delay-100 mb-8 mt-2 perspective-container book-container-wrapper">
                 <div id="research-book" class="flip-book mx-auto">
-                    <!-- Page 1: Cover -->
+                    
                     <div class="page page-cover page-cover-top" data-density="hard">
                         <div
                             class="page-content flex flex-col h-full bg-[#111111] border-2 border-[#f8f9fa] relative overflow-hidden">
@@ -1139,11 +1101,11 @@ imaging, I strive for efficiency, accuracy, and impact.
                         </div>
                     </div>
 
-                    <!-- Page 2: Inside Cover / Abstract -->
+                    
                     <div class="page">
                         <div
                             class="page-content bg-[#1a1a1a] border-2 border-[#4a4a4a] border-l-0 p-6 md:p-10 font-mono text-xs md:text-sm lg:text-base text-gray-400 h-full overflow-y-auto custom-scrollbar relative">
-                            <!-- Doodle: Math Root -->
+                            
                             <svg class="absolute top-8 right-8 w-12 h-12 text-[#4a4a4a] opacity-30 transform rotate-12"
                                 viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
                                 <path d="M3 12h3l3 9 5-18 4 9h3"></path>
@@ -1192,11 +1154,11 @@ imaging, I strive for efficiency, accuracy, and impact.
                         </div>
                     </div>
 
-                    <!-- Page 3: Intro & Challenges -->
+                    
                     <div class="page">
                         <div
                             class="page-content bg-[#1a1a1a] border-2 border-[#4a4a4a] border-l-0 md:border-l border-r-2 p-6 md:p-10 font-mono text-xs md:text-sm lg:text-base text-gray-400 h-full overflow-y-auto custom-scrollbar relative">
-                            <!-- Doodle: DNA / Helix -->
+                            
                             <svg class="absolute bottom-16 right-6 w-16 h-16 text-[#4a4a4a] opacity-20 transform -rotate-12"
                                 viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
                                 <path d="M4 4c4 4 12 4 16 0M4 20c4-4 12-4 16 0M4 12c4 4 12 4 16 0M4 12c4-4 12-4 16 0">
@@ -1241,11 +1203,11 @@ imaging, I strive for efficiency, accuracy, and impact.
                         </div>
                     </div>
 
-                    <!-- Page 4: Methodology -->
+                    
                     <div class="page">
                         <div
                             class="page-content bg-[#1a1a1a] border-2 border-[#4a4a4a] border-l-0 p-6 md:p-10 font-mono text-xs md:text-sm lg:text-base text-gray-400 h-full overflow-y-auto custom-scrollbar relative">
-                            <!-- Doodle: Pencil -->
+                            
                             <svg class="absolute top-10 right-6 w-12 h-12 text-[#4a4a4a] opacity-30 transform rotate-45"
                                 viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
                                 <path d="M17 3a2.828 2.828 0 1 1 4 4L7.5 20.5 2 22l1.5-5.5L17 3z"></path>
@@ -1289,11 +1251,11 @@ imaging, I strive for efficiency, accuracy, and impact.
                         </div>
                     </div>
 
-                    <!-- Page 5: Results -->
+                    
                     <div class="page">
                         <div
                             class="page-content bg-[#1a1a1a] border-2 border-[#4a4a4a] border-l-0 md:border-l border-r-2 p-6 md:p-10 font-mono text-xs md:text-sm lg:text-base text-gray-400 h-full flex flex-col custom-scrollbar overflow-y-auto relative">
-                            <!-- Doodle: Network Graph -->
+                            
                             <svg class="absolute top-12 right-8 w-14 h-14 text-[#4a4a4a] opacity-20" viewBox="0 0 24 24"
                                 fill="none" stroke="currentColor" stroke-width="2">
                                 <circle cx="18" cy="5" r="3"></circle>
@@ -1343,7 +1305,7 @@ imaging, I strive for efficiency, accuracy, and impact.
                         </div>
                     </div>
 
-                    <!-- Page 6: Back Cover -->
+                    
                     <div class="page page-cover page-cover-bottom" data-density="hard">
                         <div
                             class="page-content flex flex-col h-full bg-[#111111] border-2 border-[#f8f9fa] border-l-0 md:border-l border-r-2 p-6 md:p-10 justify-center items-center text-center relative overflow-hidden">
@@ -1362,7 +1324,7 @@ imaging, I strive for efficiency, accuracy, and impact.
                                 real-time mobile diagnostic aid for resource-limited clinical settings.
                             </p>
 
-                            <a href="https://ieeexplore.ieee.org/document/11465623" target="_blank"
+                            <a href="https://ieeexplore.ieee.org/document/11465623" target="_blank" rel="noopener noreferrer"
                                 class="neo-button hoverable shadow-neo-white relative z-10 w-full max-w-[250px] !text-xs md:!text-sm">
                                 <svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24"
                                     fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"
@@ -1377,9 +1339,9 @@ imaging, I strive for efficiency, accuracy, and impact.
                     </div>
                 </div>
 
-                <!-- Flipbook Controls -->
+                
                 <div class="absolute -bottom-6 md:-bottom-8 left-1/2 transform -translate-x-1/2 flex gap-4 z-20">
-                    <button id="btn-prev" class="neo-button hoverable !p-3 shadow-neo-white bg-[#111111]">
+                    <button id="btn-prev" type="button" aria-label="Previous page" class="neo-button hoverable !p-3 shadow-neo-white bg-[#111111]">
                         <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none"
                             stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
                             <path d="m15 18-6-6 6-6" />
@@ -1390,7 +1352,7 @@ imaging, I strive for efficiency, accuracy, and impact.
                         PAGE <span id="page-current" class="mx-1 font-bold text-orange">1</span> / <span id="page-total"
                             class="mx-1">6</span>
                     </div>
-                    <button id="btn-next" class="neo-button hoverable !p-3 shadow-neo-white bg-[#111111]">
+                    <button id="btn-next" type="button" aria-label="Next page" class="neo-button hoverable !p-3 shadow-neo-white bg-[#111111]">
                         <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none"
                             stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
                             <path d="m9 18 6-6-6-6" />
@@ -1400,11 +1362,11 @@ imaging, I strive for efficiency, accuracy, and impact.
             </div>
         </section>
 
-        <!-- Experience Section: Experience Vault -->
+        
         <section id="experience" class="horizontal-section neo-container flex flex-col border-l-2 border-border"
             style="padding-top:1.5rem; padding-bottom:1.5rem;">
             <div class="w-full flex flex-col flex-1 min-h-0">
-                <!-- Section Header -->
+                
                 <div class="flex items-center gap-4 mb-4 flex-shrink-0 reveal">
                     <span class="text-[10px] tracking-[0.2em] uppercase text-gray-500 font-mono">
                         // LOG: EXPERIENCE_VAULT
@@ -1412,9 +1374,9 @@ imaging, I strive for efficiency, accuracy, and impact.
                     <div class="flex-1 border-t border-border border-dashed"></div>
                 </div>
 
-                <!-- Vertical title + Grid layout -->
+                
                 <div class="vault-layout reveal flex-1 min-h-0">
-                    <!-- Vertical Heading -->
+                    
                     <div class="vault-vertical-title">
                         <h2 class="vault-title-text header-system-overview">
                             <span class="system-text">EXPERIENCE </span><span class="overview-text">VAULT.</span>
@@ -1422,9 +1384,9 @@ imaging, I strive for efficiency, accuracy, and impact.
                         <p class="vault-title-hint font-mono">// Click a notebook</p>
                     </div>
 
-                    <!-- 2x2 Notebook Grid -->
+                    
                     <div class="vault-grid delay-100">
-                        <!-- Notebook 1: IIT Delhi -->
+                        
                         <a href="experience/iit-delhi.html" class="vault-notebook-link hoverable"
                             aria-label="View IIT Delhi experience detail page">
                             <div class="vault-notebook">
@@ -1475,7 +1437,7 @@ imaging, I strive for efficiency, accuracy, and impact.
                                         <span>INDEX_REF // 001</span>
                                     </div>
                                     <p class="nb-duration">// 2 Months · Offline</p>
-                                    <!-- Building Doodle 1: Cyberpunk Skyscraper Towers -->
+                                    
                                     <svg class="nb-doodle" viewBox="0 0 120 120" fill="none" stroke="currentColor">
                                         <rect x="20" y="30" width="30" height="80" stroke-width="0.75" />
                                         <line x1="20" y1="40" x2="50" y2="40" stroke-width="0.5"
@@ -1512,7 +1474,7 @@ imaging, I strive for efficiency, accuracy, and impact.
                             </div>
                         </a>
 
-                        <!-- Notebook 2: GIIT Solutions -->
+                        
                         <a href="experience/giit-solutions.html" class="vault-notebook-link hoverable"
                             aria-label="View GIIT Solutions experience detail page">
                             <div class="vault-notebook">
@@ -1563,7 +1525,7 @@ imaging, I strive for efficiency, accuracy, and impact.
                                         <span>INDEX_REF // 002</span>
                                     </div>
                                     <p class="nb-duration">// May–Jun 2025</p>
-                                    <!-- Building Doodle 2: Communication Hub with Radar Dish -->
+                                    
                                     <svg class="nb-doodle" viewBox="0 0 120 120" fill="none" stroke="currentColor">
                                         <line x1="0" y1="110" x2="120" y2="110" stroke-width="1" />
                                         <path d="M30 110 L30 75 A 30 30 0 0 1 90 75 L90 110 Z" stroke-width="0.75" />
@@ -1586,7 +1548,7 @@ imaging, I strive for efficiency, accuracy, and impact.
                             </div>
                         </a>
 
-                        <!-- Notebook 3: Afame -->
+                        
                         <a href="experience/afame-technologies.html" class="vault-notebook-link hoverable"
                             aria-label="View Afame Technologies experience detail page">
                             <div class="vault-notebook">
@@ -1638,7 +1600,7 @@ imaging, I strive for efficiency, accuracy, and impact.
                                         <span>INDEX_REF // 003</span>
                                     </div>
                                     <p class="nb-duration">// May–Jun 2024 · Remote</p>
-                                    <!-- Building Doodle 3: Modern Cantilevered Blocks -->
+                                    
                                     <svg class="nb-doodle" viewBox="0 0 120 120" fill="none" stroke="currentColor">
                                         <line x1="0" y1="110" x2="120" y2="110" stroke-width="1" />
                                         <rect x="35" y="80" width="50" height="30" stroke-width="0.75" />
@@ -1662,7 +1624,7 @@ imaging, I strive for efficiency, accuracy, and impact.
                             </div>
                         </a>
 
-                        <!-- Notebook 4: Freelance -->
+                        
                         <a href="experience/freelance.html" class="vault-notebook-link hoverable"
                             aria-label="View Freelance experience detail page">
                             <div class="vault-notebook">
@@ -1714,7 +1676,7 @@ imaging, I strive for efficiency, accuracy, and impact.
                                         <span>INDEX_REF // 004</span>
                                     </div>
                                     <p class="nb-duration">// Ongoing</p>
-                                    <!-- Building Doodle 4: Creative Art Studio with Sawtooth Roof -->
+                                    
                                     <svg class="nb-doodle" viewBox="0 0 120 120" fill="none" stroke="currentColor">
                                         <line x1="0" y1="110" x2="120" y2="110" stroke-width="1" />
                                         <path d="M10 110 L10 80 L30 60 L30 80 L50 60 L50 80 L70 60 L70 110 Z"
@@ -1740,10 +1702,10 @@ imaging, I strive for efficiency, accuracy, and impact.
             </div>
         </section>
 
-        <!-- Experience detail cards link directly to subpages (modal overlay removed) -->
+        
 
         <style>
-            /* ─── Experience Vault: Layout ─── */
+            
             .vault-layout {
                 display: flex;
                 flex-direction: row;
@@ -1782,7 +1744,7 @@ imaging, I strive for efficiency, accuracy, and impact.
                 white-space: nowrap;
             }
 
-            /* ─── Experience Vault: Notebook Grid ─── */
+            
             .vault-grid {
                 display: grid;
                 grid-template-columns: 1fr 1fr;
@@ -1795,9 +1757,14 @@ imaging, I strive for efficiency, accuracy, and impact.
             }
 
             @media (max-width: 767px) {
+                #experience {
+                    min-height: auto !important;
+                }
+
                 .vault-layout {
                     flex-direction: column;
                     gap: 1rem;
+                    flex: 0 0 auto;
                 }
 
                 .vault-vertical-title {
@@ -1807,9 +1774,14 @@ imaging, I strive for efficiency, accuracy, and impact.
                     border-right: none;
                     border-bottom: 1px solid #2a2a2a;
                     padding: 0 0 0.5rem;
-                    flex-direction: row;
-                    justify-content: flex-start;
-                    gap: 1rem;
+                    flex-direction: column;
+                    align-items: flex-start;
+                    gap: 0.25rem;
+                }
+
+                .vault-title-text {
+                    font-size: clamp(2rem, 10vw, 3rem);
+                    white-space: normal;
                 }
 
                 .vault-grid {
@@ -1873,13 +1845,13 @@ imaging, I strive for efficiency, accuracy, and impact.
             @media (hover: hover) {
                 .vault-notebook:hover,
                 .vault-notebook:focus-visible {
-                    transform: scale(1.25);
+                    transform: scale(1.1);
                     box-shadow: 7px 7px 0px 0px #f8f9fa;
                     z-index: 10;
                 }
             }
 
-            /* Spiral Spine */
+            
             .notebook-spine {
                 width: 32px;
                 flex-shrink: 0;
@@ -1925,7 +1897,7 @@ imaging, I strive for efficiency, accuracy, and impact.
                 transform: scaleX(1.05);
             }
 
-            /* Notebook Cover */
+            
             .notebook-cover {
                 flex: 1;
                 background-color: #0a0a0a;
@@ -1956,7 +1928,7 @@ imaging, I strive for efficiency, accuracy, and impact.
                 z-index: 1;
             }
 
-            /* Vertical accent stripe on left edge of cover */
+            
             .notebook-cover::after {
                 content: '';
                 position: absolute;
@@ -2116,7 +2088,7 @@ imaging, I strive for efficiency, accuracy, and impact.
                 z-index: 3;
             }
 
-            /* Engineering Doodles */
+            
             .nb-doodle {
                 position: absolute;
                 bottom: 12px;
@@ -2138,7 +2110,7 @@ imaging, I strive for efficiency, accuracy, and impact.
                 transform: scale(1);
             }
 
-            /* Dog-ear corner fold — subtle monochrome */
+            
             .nb-corner-fold {
                 position: absolute;
                 bottom: 0;
@@ -2153,51 +2125,45 @@ imaging, I strive for efficiency, accuracy, and impact.
                 z-index: 4;
             }
 
-            /* Modal styles removed */
+            
         </style>
 
-        <!-- JavaScript for modal popup removed -->
+        
 
-        <!-- Education Section — Roaming Clouds -->
-        <!--
-        Important: Do NOT redesign, replace, or alter the existing website theme, color palette, typography, visual language, navigation style, HUD elements, animations, spacing system, or cyber-futuristic aesthetic. The Education Constellation section must feel like it was originally designed as part of the existing website. Use the current design system, existing neon accent colors, existing glow effects, existing animation timing, and existing UI components. The constellation should be a thematic evolution of the current education section rather than a new design style. Maintain complete visual consistency with the rest of the portfolio.
-
-        Before generating the constellation, analyze the current website and inherit:
-
-        * Existing color palette
-        * Existing background effects
-        * Existing typography
-        * Existing animation curves and durations
-        * Existing HUD/terminal aesthetics
-        * Existing spacing and layout principles
-        * Existing glow and lighting effects
-
-        The final result should look as if the constellation was created by the same designer who built the rest of the website, with zero visual disconnect.
-        -->
+        
+        
         <section id="education" class="horizontal-section border-l-2 border-border relative overflow-hidden"
             style="padding:0; background:#111111;">
 
-            <!-- Dot-grid bg matching rest of site -->
+            
             <div class="absolute inset-0 dot-grid-bg pointer-events-none" style="z-index:0; opacity:0.4;"></div>
 
-            <!-- Section label -->
+            
             <div class="absolute top-6 left-8 z-20 flex items-center gap-3 pointer-events-none">
                 <span class="text-[10px] tracking-[0.2em] uppercase text-gray-600 font-mono">// LOG:
                     ACADEMIC_RECORD</span>
                 <div class="border-t border-border border-dashed w-20"></div>
             </div>
 
-            <!-- Section Title -->
+            
             <div class="absolute top-20 left-8 z-20 pointer-events-none select-none">
                 <h2 class="text-4xl sm:text-6xl md:text-8xl lg:text-9xl font-black uppercase tracking-tighter hover:animate-glitch transition-all header-system-overview sm:whitespace-nowrap" style="margin: 0;">
                     <span class="system-text">EDU</span> <span class="overview-text">CATION.</span>
                 </h2>
+                <p class="font-mono text-[10px] tracking-[0.18em] uppercase text-gray-500 mt-3" aria-hidden="true">
+                    // <span class="md:hidden">Tap</span><span class="hidden md:inline">Hover</span> a labelled node for details
+                </p>
+                <ul class="sr-only">
+                    <li>B.Tech, Information Technology, Sharda University, 2022 to 2026, CGPA 7.5 out of 10</li>
+                    <li>Class XII, CBSE, Don Bosco School, 2020 to 2022, 65%</li>
+                    <li>Class X, CBSE, Don Bosco School, 2018 to 2020, 70%</li>
+                </ul>
             </div>
 
-            <!-- Academic Terminals - Bottom Right Horizontal Row -->
+            
             <div class="absolute bottom-8 right-8 z-20 flex flex-row gap-6 pointer-events-none hidden xl:flex">
                 
-                <!-- Terminal 3: Research -->
+                
                 <div class="neo-card p-4 flex flex-col gap-3 w-72 md:w-80" style="border-color: #4a4a4a; box-shadow: 6px 6px 0px 0px #4a4a4a;">
                     <div class="flex items-center justify-between border-b border-border pb-2">
                         <span class="text-[10px] tracking-widest text-gray-500 font-mono">// SYS.MODULE.RSRCH</span>
@@ -2224,7 +2190,7 @@ imaging, I strive for efficiency, accuracy, and impact.
                     </div>
                 </div>
 
-                <!-- Terminal 2: Metrics -->
+                
                 <div class="neo-card p-4 flex flex-col gap-3 w-72 md:w-80" style="border-color: #4a4a4a; box-shadow: 6px 6px 0px 0px #4a4a4a;">
                     <div class="flex items-center justify-between border-b border-border pb-2">
                         <span class="text-[10px] tracking-widest text-gray-500 font-mono">// SYS.MODULE.METRICS</span>
@@ -2251,7 +2217,7 @@ imaging, I strive for efficiency, accuracy, and impact.
                     </div>
                 </div>
 
-                <!-- Terminal 1: Original Focus -->
+                
                 <div class="neo-card p-4 flex flex-col gap-3 w-72 md:w-80" style="border-color: #4a4a4a; box-shadow: 6px 6px 0px 0px #4a4a4a;">
                     <div class="flex items-center justify-between border-b border-border pb-2">
                         <span class="text-[10px] tracking-widest text-gray-500 font-mono">// SYS.MODULE.EDU</span>
@@ -2280,7 +2246,7 @@ imaging, I strive for efficiency, accuracy, and impact.
 
             </div>
 
-            <!-- Full-section canvas -->
+            
             <canvas id="edu-cloud-canvas" class="absolute inset-0"
                 style="z-index:10; width:100%; height:100%; cursor:none;"></canvas>
 
@@ -2315,7 +2281,7 @@ imaging, I strive for efficiency, accuracy, and impact.
                     resize();
                     window.addEventListener('resize', resize);
 
-                    // ── Education data (Constellation Nodes) ──────────────────────
+                    
                     const EDU = [
                         { id: 0, isEdu: false, color: [255, 255, 255], dxPct: 0.10, dyPct: 0.75, mxPct: 0.20, myPct: 0.90, hoverVal: 0, ringRotation: 0 },
                         { id: 1, isEdu: true, title: 'B.TECH · IT', subtitle: 'SHARDA UNIVERSITY', duration: '2022 – 2026', grade: 'CGPA: 7.5 / 10', color: [163, 230, 53], label: '// NODE_SECURE.001', dxPct: 0.25, dyPct: 0.50, mxPct: 0.50, myPct: 0.75, details: ['TRACK: INFORMATION TECH', 'STATUS: COMPLETED', 'FOCUS: AI/ML & DEVELOPMENT'], hoverVal: 0, ringRotation: 0 },
@@ -2337,7 +2303,7 @@ imaging, I strive for efficiency, accuracy, and impact.
                         my = -9999;
                     });
 
-                    // Touch support: Tap nodes on mobile/tablets to view detail box
+                    
                     canvas.addEventListener('pointerdown', e => {
                         const r = canvas.getBoundingClientRect();
                         const clickX = e.clientX - r.left;
@@ -2355,7 +2321,7 @@ imaging, I strive for efficiency, accuracy, and impact.
                             }
                         });
                         
-                        // Clear box on blank space click
+                        
                         if (!nodeTapped) {
                             mx = -9999;
                             my = -9999;
@@ -2399,32 +2365,32 @@ imaging, I strive for efficiency, accuracy, and impact.
                         ctx.save();
 
                         if (c.isEdu) {
-                            // Neo-brutalist node for Education
+                            
                             const w = 46;
                             const h = 28;
                             const text = c.id === 1 ? "UNI" : (c.id === 3 ? "12TH" : "10TH");
                             
-                            // Brutalist offset shadow
+                            
                             ctx.fillStyle = `rgb(${colStr})`;
                             ctx.fillRect(cx - w/2 + 4, cy - h/2 + 4, w, h);
 
-                            // Main Box
+                            
                             ctx.fillStyle = '#0a0a0a';
                             ctx.fillRect(cx - w/2, cy - h/2, w, h);
 
-                            // Border
+                            
                             ctx.strokeStyle = '#f8f9fa';
                             ctx.lineWidth = 2;
                             ctx.strokeRect(cx - w/2, cy - h/2, w, h);
 
-                            // Text inside node
+                            
                             ctx.font = "900 12px 'Inter', sans-serif";
                             ctx.fillStyle = '#f8f9fa';
                             ctx.textAlign = 'center';
                             ctx.textBaseline = 'middle';
                             ctx.fillText(text, cx, cy + 1);
 
-                            // Hover highlight outline
+                            
                             if (c.hoverVal > 0.05) {
                                 ctx.strokeStyle = `rgba(${colStr}, ${c.hoverVal})`;
                                 ctx.lineWidth = 2;
@@ -2432,22 +2398,22 @@ imaging, I strive for efficiency, accuracy, and impact.
                             }
 
                         } else {
-                            // Neo-brutalist node for normal stars (React Icons Star - scaled 2.5x)
+                            
                             ctx.fillStyle = '#f8f9fa';
                             ctx.strokeStyle = '#0a0a0a';
                             
                             ctx.save();
                             ctx.translate(cx, cy);
                             
-                            // Base size was r=8 (16px wide). 2.5x = 40px wide.
-                            // The SVG viewBox is 24x24, so scale = 40/24 = 1.66
+                            
+                            
                             const scale = 1.66;
                             ctx.scale(scale, scale);
-                            ctx.translate(-12, -12); // center the 24x24 SVG
+                            ctx.translate(-12, -12); 
                             
-                            ctx.lineWidth = 2 / scale; // Keep border crisp
+                            ctx.lineWidth = 2 / scale; 
                             
-                            // SVG Path for Lucide/React-Icons Star
+                            
                             const starPath = new Path2D('M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z');
                             ctx.fill(starPath);
                             ctx.stroke(starPath);
@@ -2473,7 +2439,7 @@ imaging, I strive for efficiency, accuracy, and impact.
                         const w = isMobile ? 220 : 260;
                         const h = isMobile ? 220 : 205;
 
-                        // Layout position logic
+                        
                         let px, py;
 
                         if (isMobile) {
@@ -2486,29 +2452,29 @@ imaging, I strive for efficiency, accuracy, and impact.
                             if (px + w > cw - 20) px = cx - w - 35;
                         }
 
-                        // Clamping
+                        
                         const margin = 15;
                         px = Math.max(margin, Math.min(cw - w - margin, px));
                         py = Math.max(margin, Math.min(ch - h - margin, py));
 
-                        // 1. Brutalist drop shadow
+                        
                         ctx.fillStyle = `rgba(${colStr}, 1)`;
                         ctx.fillRect(px + 6, py + 6, w, h);
 
-                        // 2. Main Box Background
+                        
                         ctx.fillStyle = '#0a0a0a';
                         ctx.fillRect(px, py, w, h);
 
-                        // 3. Thick solid borders
+                        
                         ctx.strokeStyle = '#f8f9fa';
                         ctx.lineWidth = 2;
                         ctx.strokeRect(px, py, w, h);
 
-                        // 4. Header Block
+                        
                         ctx.fillStyle = `rgba(${colStr}, 1)`;
                         ctx.fillRect(px, py, w, 32);
                         
-                        // Header Divider
+                        
                         ctx.beginPath();
                         ctx.moveTo(px, py + 32);
                         ctx.lineTo(px + w, py + 32);
@@ -2523,7 +2489,7 @@ imaging, I strive for efficiency, accuracy, and impact.
                         ctx.textAlign = 'right';
                         ctx.fillText('[ACADEMIC_RECORD]', px + w - 12, py + 16);
 
-                        // 5. Content
+                        
                         ctx.textAlign = 'left';
                         ctx.textBaseline = 'top';
 
@@ -2539,7 +2505,7 @@ imaging, I strive for efficiency, accuracy, and impact.
                         ctx.fillStyle = 'rgba(248, 249, 250, 0.5)';
                         ctx.fillText(c.duration, px + 16, py + 88);
 
-                        // Grade badge
+                        
                         const gradeW = ctx.measureText(c.grade).width;
                         ctx.fillStyle = `rgba(${colStr}, 0.15)`;
                         ctx.fillRect(px + 16, py + 110, gradeW + 16, 24);
@@ -2551,7 +2517,7 @@ imaging, I strive for efficiency, accuracy, and impact.
                         ctx.fillStyle = `rgba(${colStr}, 1)`;
                         ctx.fillText(c.grade, px + 24, py + 116);
 
-                        // Divider line
+                        
                         ctx.beginPath();
                         ctx.moveTo(px + 16, py + 148);
                         ctx.lineTo(px + w - 16, py + 148);
@@ -2559,7 +2525,7 @@ imaging, I strive for efficiency, accuracy, and impact.
                         ctx.lineWidth = 1;
                         ctx.stroke();
 
-                        // Additional bullets
+                        
                         ctx.font = "600 10px 'JetBrains Mono', monospace";
                         c.details.forEach((detail, i) => {
                             const detailY = py + 160 + i * 20;
@@ -2588,7 +2554,7 @@ imaging, I strive for efficiency, accuracy, and impact.
                     }
 
                     function drawRocket(frame) {
-                        // Waypoints tracing the perimeter of the constellation
+                        
                         const pathOffsets = [
                             { n: 0, dx: -40, dy: 10 },
                             { n: 1, dx: -35, dy: -40 },
@@ -2611,14 +2577,14 @@ imaging, I strive for efficiency, accuracy, and impact.
                             return { x: node.x + po.dx, y: node.y + po.dy };
                         });
 
-                        // Check if positions are initialized
+                        
                         if (pts.some(p => p.x === undefined || isNaN(p.x))) return;
 
                         const speed = 0.003;
                         const t = (frame * speed) % pts.length;
                         
                         const p = getSplinePoint(pts, t);
-                        // Sample slightly ahead for tangent
+                        
                         const pNext = getSplinePoint(pts, (t + 0.05) % pts.length);
                         const tangentAngle = Math.atan2(pNext.y - p.y, pNext.x - p.x);
 
@@ -2630,14 +2596,14 @@ imaging, I strive for efficiency, accuracy, and impact.
                         ctx.scale(scale, scale);
                         ctx.translate(-12, -12);
 
-                        // Lucide Rocket SVG Path
+                        
                         const rocketPath = new Path2D('M4.5 16.5c-1.5 1.26-2 5-2 5s3.74-.5 5-2c.71-.84.7-2.13-.09-2.91a2.18 2.18 0 0 0-2.91-.09z M12 15l-3-3a22 22 0 0 1 2-3.95A12.88 12.88 0 0 1 22 2c0 2.72-.78 7.5-6 11a22.35 22.35 0 0 1-4 2z M9 12H4s.55-3.03 2-4c1.62-1.08 5-4 5-4v5');
                         
                         ctx.fillStyle = '#f8f9fa';
                         ctx.strokeStyle = '#0a0a0a';
                         ctx.lineWidth = 2 / scale;
                         
-                        // Brutalist drop shadow for rocket
+                        
                         ctx.save();
                         ctx.translate(3/scale, 3/scale);
                         ctx.fillStyle = '#0a0a0a';
@@ -2647,7 +2613,7 @@ imaging, I strive for efficiency, accuracy, and impact.
                         ctx.fill(rocketPath);
                         ctx.stroke(rocketPath);
 
-                        // Animated flame flicker
+                        
                         if (frame % 16 > 8) {
                             ctx.beginPath();
                             ctx.moveTo(3, 21);
@@ -2677,10 +2643,10 @@ imaging, I strive for efficiency, accuracy, and impact.
                         const H = ch;
                         ctx.clearRect(0, 0, W, H);
 
-                        // Calculate/lerp positions based on responsiveness
+                        
                         updatePositions();
 
-                        // Draw connection paths
+                        
                         drawConnection(EDU[0], EDU[1]);
                         drawConnection(EDU[1], EDU[2]);
                         drawConnection(EDU[2], EDU[3]);
@@ -2689,10 +2655,10 @@ imaging, I strive for efficiency, accuracy, and impact.
                         drawConnection(EDU[5], EDU[6]);
                         drawConnection(EDU[6], EDU[3]);
 
-                        // Hover logic for nodes
+                        
                         EDU.forEach(c => {
                             if (c.isEdu) {
-                                // distance to mouse
+                                
                                 const dist = Math.hypot(c.x - mx, c.y - my);
                                 const targetHover = (dist < 40) ? 1 : 0;
                                 if (c.hoverVal === undefined) c.hoverVal = 0;
@@ -2702,13 +2668,13 @@ imaging, I strive for efficiency, accuracy, and impact.
                             }
                         });
 
-                        // Draw nodes
+                        
                         EDU.forEach(c => drawNode(c));
 
-                        // Draw orbiting rocket
+                        
                         drawRocket(frame);
 
-                        // Draw hovered node's HUD terminal (hovered drawn on top)
+                        
                         EDU.forEach(c => drawHUDTerminal(c));
 
                         frame++;
@@ -2719,18 +2685,18 @@ imaging, I strive for efficiency, accuracy, and impact.
 
         </script>
 
-        <!-- SYS.SUMMARY Section -->
+        
         <section id="summary"
             class="horizontal-section neo-container flex flex-col justify-center border-l-2 border-border relative overflow-hidden">
 
-            <!-- Ghost bg text -->
+            
             <div
                 class="absolute inset-0 flex items-center justify-center opacity-[0.025] font-black text-[18vw] select-none pointer-events-none leading-none tracking-tighter z-0 uppercase">
                 README</div>
 
             <div class="relative z-10 w-full max-w-5xl mx-auto">
 
-                <!-- Header -->
+                
                 <div class="flex items-center gap-4 mb-10 reveal">
                     <span class="text-[10px] tracking-[0.2em] uppercase text-gray-500 font-mono">// SUMMARY —
                         README.EXE</span>
@@ -2738,7 +2704,7 @@ imaging, I strive for efficiency, accuracy, and impact.
                     <span class="text-[10px] font-mono text-gray-600 tracking-widest">v1.0.0</span>
                 </div>
 
-                <!-- Identity block -->
+                
                 <div class="mb-10 reveal delay-100">
                     <div class="neo-card p-6 border-l-4" style="border-left-color:#ea580c;">
                         <div class="flex flex-col md:flex-row md:items-center gap-4">
@@ -2763,10 +2729,10 @@ imaging, I strive for efficiency, accuracy, and impact.
                     </div>
                 </div>
 
-                <!-- Section log grid -->
+                
                 <div class="grid md:grid-cols-2 gap-4 mb-10">
 
-                    <!-- About -->
+                    
                     <div class="neo-card hoverable p-4 reveal delay-100 flex gap-4 group">
                         <div
                             class="shrink-0 w-8 h-8 border border-border flex items-center justify-center text-green font-mono text-xs font-black">
@@ -2783,7 +2749,7 @@ imaging, I strive for efficiency, accuracy, and impact.
                         </div>
                     </div>
 
-                    <!-- Projects -->
+                    
                     <div class="neo-card hoverable p-4 reveal delay-150 flex gap-4 group">
                         <div
                             class="shrink-0 w-8 h-8 border border-border flex items-center justify-center text-pink font-mono text-xs font-black">
@@ -2799,7 +2765,7 @@ imaging, I strive for efficiency, accuracy, and impact.
                         </div>
                     </div>
 
-                    <!-- Research -->
+                    
                     <div class="neo-card hoverable p-4 reveal delay-200 flex gap-4 group">
                         <div class="shrink-0 w-8 h-8 border border-border flex items-center justify-center font-mono text-xs font-black"
                             style="color:#a855f7;">03</div>
@@ -2810,12 +2776,12 @@ imaging, I strive for efficiency, accuracy, and impact.
                                 style="color:inherit;" onmouseover="this.style.color='#a855f7'"
                                 onmouseout="this.style.color=''">RESEARCH</div>
                             <div class="font-mono text-[10px] text-gray-500 mt-1 leading-relaxed">&gt; Medical AI ·
-                                dermatology classification · retinal OCT · published IEEE paper (IEEE Xplore, 2024).
+                                dermatology classification · retinal OCT · published IEEE paper (ICAISS 2025, IEEE Xplore).
                             </div>
                         </div>
                     </div>
 
-                    <!-- Experience -->
+                    
                     <div class="neo-card hoverable p-4 reveal delay-200 flex gap-4 group">
                         <div
                             class="shrink-0 w-8 h-8 border border-border flex items-center justify-center text-yellow font-mono text-xs font-black">
@@ -2827,11 +2793,11 @@ imaging, I strive for efficiency, accuracy, and impact.
                                 class="text-sm font-black uppercase tracking-tight group-hover:text-yellow transition-colors">
                                 EXPERIENCE</div>
                             <div class="font-mono text-[10px] text-gray-500 mt-1 leading-relaxed">&gt; IIT Delhi
-                                (research intern) · Curo Wealth (dev intern) · Freelance photo &amp; video editor.</div>
+                                (AI/ML intern) · GIIT Solutions &amp; AFAME Technologies (web dev intern) · Freelance photo &amp; video editor.</div>
                         </div>
                     </div>
 
-                    <!-- Education -->
+                    
                     <div class="neo-card hoverable p-4 reveal delay-300 flex gap-4 group">
                         <div
                             class="shrink-0 w-8 h-8 border border-border flex items-center justify-center text-blue font-mono text-xs font-black">
@@ -2847,7 +2813,7 @@ imaging, I strive for efficiency, accuracy, and impact.
                         </div>
                     </div>
 
-                    <!-- Stack -->
+                    
                     <div class="neo-card hoverable p-4 reveal delay-300 flex gap-4 group">
                         <div
                             class="shrink-0 w-8 h-8 border border-border flex items-center justify-center text-green font-mono text-xs font-black">
@@ -2859,12 +2825,12 @@ imaging, I strive for efficiency, accuracy, and impact.
                                 class="text-sm font-black uppercase tracking-tight group-hover:text-green transition-colors">
                                 STACK</div>
                             <div class="font-mono text-[10px] text-gray-500 mt-1 leading-relaxed">&gt; Python ·
-                                TypeScript · React · Next.js · PyTorch · TensorFlow · Firebase · FastAPI · Tailwind.
+                                Java · JavaScript · React · Node.js · TensorFlow · Keras · OpenCV · MongoDB · Tailwind.
                             </div>
                         </div>
                     </div>
 
-                    <!-- Email -->
+                    
                     <a href="mailto:parthsharmaro2@gmail.com"
                         class="neo-card hoverable p-4 reveal delay-350 flex gap-4 group cursor-none"
                         style="text-decoration:none;" title="Send email">
@@ -2889,7 +2855,7 @@ imaging, I strive for efficiency, accuracy, and impact.
                         </div>
                     </a>
 
-                    <!-- LinkedIn -->
+                    
                     <a href="https://www.linkedin.com/in/pogth/" target="_blank" rel="noopener"
                         class="neo-card hoverable p-4 reveal delay-350 flex gap-4 group cursor-none"
                         style="text-decoration:none;" title="LinkedIn">
@@ -2916,7 +2882,7 @@ imaging, I strive for efficiency, accuracy, and impact.
 
                 </div>
 
-                <!-- Bottom status bar — terminal style -->
+                
                 <div class="reveal delay-400 border border-border bg-[#0c0c0c] px-4 py-3 flex flex-wrap items-center gap-x-6 gap-y-2 font-mono text-[10px] tracking-widest"
                     style="color:#9ca3af;">
                     <span style="color:#d1d5db; font-weight:700;">MODULES LOADED: <span
@@ -2930,9 +2896,18 @@ imaging, I strive for efficiency, accuracy, and impact.
                     <span class="border-l border-border pl-6" style="color:#d1d5db; font-weight:700;">AGE: <span
                             id="sys-age" style="color:#f4f482; font-weight:800;">—</span></span>
                 </div>
+                <div id="github-stats" hidden
+                    class="reveal delay-400 border border-border border-t-0 bg-[#0c0c0c] px-4 py-3 flex flex-wrap items-center gap-x-6 gap-y-2 font-mono text-[10px] tracking-widest"
+                    style="color:#d1d5db; font-weight:700;">
+                    <a href="https://github.com/Pogth" target="_blank" rel="noopener noreferrer" class="hoverable hover:text-green transition-colors">GITHUB://POGTH</a>
+                    <span class="border-l border-border pl-6">REPOS: <span id="gh-repos" style="color:#a3e635;">—</span></span>
+                    <span class="border-l border-border pl-6">STARS: <span id="gh-stars" style="color:#f4f482;">—</span></span>
+                    <span class="border-l border-border pl-6">TOP LANGS: <span id="gh-lang" style="color:#ff90e8;">—</span></span>
+                    <span class="border-l border-border pl-6 md:ml-auto">LAST PUSH: <span id="gh-push" style="color:#90e0ef;">—</span></span>
+                </div>
                 <script>
                     (function () {
-                        const DOB = new Date(2004, 11, 6); // Dec 6, 2004 (month is 0-indexed)
+                        const DOB = new Date(2004, 11, 6); 
                         function calcAge() {
                             const now = new Date();
                             let yrs = now.getFullYear() - DOB.getFullYear();
@@ -2960,7 +2935,7 @@ imaging, I strive for efficiency, accuracy, and impact.
 
     </div>
 
-    <!-- Interactive Scripts are now in script.js -->
+    
 </body>
 
 </html>
