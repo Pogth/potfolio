@@ -1,10 +1,10 @@
-// --- 0. Horizontal Scrolling ---
+
 const scrollWrapper = document.getElementById('horizontal-scroll-wrapper');
 if (scrollWrapper) {
     window.addEventListener('wheel', (e) => {
-        // Only hijack on desktop where we have horizontal layout
+        
         if (window.innerWidth >= 768) {
-            // Check if we are hovering over an element that ACTUALLY needs vertical scrolling
+            
             const path = e.composedPath();
             const isScrollable = path.some(el => {
                 if (el === scrollWrapper || el === document.body || el === window || el === document) return false;
@@ -12,9 +12,9 @@ if (scrollWrapper) {
                     const style = window.getComputedStyle(el);
                     const hasScrollableY = style.overflowY === 'auto' || style.overflowY === 'scroll';
                     
-                    // Safely ignore subpixel rendering differences (e.g., 1-2px) that might mistakenly trigger scroll trap
+                    
                     if (hasScrollableY && el.scrollHeight > Math.ceil(el.clientHeight) + 5) {
-                        // If they are at the top and scrolling up, or at the bottom and scrolling down, don't trap scroll
+                        
                         const isAtTop = el.scrollTop <= 0 && e.deltaY < 0;
                         const isAtBottom = Math.ceil(el.scrollTop + el.clientHeight) >= el.scrollHeight - 5 && e.deltaY > 0;
                         if (!isAtTop && !isAtBottom) {
@@ -26,39 +26,39 @@ if (scrollWrapper) {
             });
             
             if (!isScrollable) {
-                // If there is vertical scrolling (mouse wheel or vertical trackpad swipe)
+                
                 if (Math.abs(e.deltaY) > Math.abs(e.deltaX)) {
                     e.preventDefault();
                     
-                    // Debounce to prevent rapid-fire scrolling (One wheel tick = One full page jump)
+                    
                     if (window.isPageScrolling) return;
                     window.isPageScrolling = true;
                     
-                    // Calculate exactly how wide one section is right now
+                    
                     const isCollapsed = document.body.classList.contains('is-collapsed');
                     const sidebarWidthVar = getComputedStyle(document.documentElement).getPropertyValue('--sidebar-width').trim();
                     const actualSidebarWidth = isCollapsed ? 0 : parseInt(sidebarWidthVar.replace('px', '')) || 256;
                     const sectionWidth = window.innerWidth - actualSidebarWidth;
                     
-                    // Smoothly jump exactly one page forward or backward
+                    
                     scrollWrapper.scrollBy({ 
                         left: e.deltaY > 0 ? sectionWidth : -sectionWidth, 
                         behavior: 'smooth' 
                     });
                     
-                    // Lock scrolling until the smooth scroll animation finishes
+                    
                     setTimeout(() => {
                         window.isPageScrolling = false;
-                    }, 380); // 380ms makes scroll input locks release faster for a snappy feel
+                    }, 380); 
                 }
-                // If it's a purely horizontal swipe (e.deltaX > e.deltaY), do not preventDefault!
-                // The browser will natively scroll the container horizontally with its own trackpad momentum.
+                
+                
             }
         }
     }, { passive: false });
 }
 
-// --- 1. Custom Cursor ---
+
 const cursor = document.getElementById('custom-cursor');
 
 document.addEventListener('mousemove', (e) => {
@@ -66,22 +66,43 @@ document.addEventListener('mousemove', (e) => {
     cursor.style.top = e.clientY + 'px';
 });
 
-// Expand cursor on hover elements
+
 const hoverables = document.querySelectorAll('.hoverable, button, a');
 hoverables.forEach(el => {
     el.addEventListener('mouseenter', () => document.body.classList.add('cursor-hover'));
     el.addEventListener('mouseleave', () => document.body.classList.remove('cursor-hover'));
 });
 
-// --- 2. Web Audio API Engine ---
+
 let hasInteracted = false;
+const prefersReducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+let soundMuted = localStorage.getItem('soundMuted') === 'true';
+
+const soundToggle = document.getElementById('sound-toggle');
+function renderSoundToggle() {
+    if (!soundToggle) return;
+    const label = soundMuted ? 'Unmute sound effects' : 'Mute sound effects';
+    soundToggle.setAttribute('aria-pressed', String(soundMuted));
+    soundToggle.setAttribute('aria-label', label);
+    soundToggle.title = label;
+    soundToggle.querySelector('.sound-on-icon').classList.toggle('hidden', soundMuted);
+    soundToggle.querySelector('.sound-off-icon').classList.toggle('hidden', !soundMuted);
+}
+if (soundToggle) {
+    soundToggle.addEventListener('click', () => {
+        soundMuted = !soundMuted;
+        localStorage.setItem('soundMuted', String(soundMuted));
+        renderSoundToggle();
+    });
+    renderSoundToggle();
+}
 
 const SoundEngine = {
     ctx: null,
 
-    // Lazily gets or creates the AudioContext
+    
     getContext(force = false) {
-        // Only instantiate context if the user has interacted or we are forcing it (direct user gesture)
+        if (soundMuted) return null;
         if (!hasInteracted && !force) return null;
 
         if (force) {
@@ -95,20 +116,20 @@ const SoundEngine = {
                     this.ctx = new AudioContextClass();
                 }
             } catch (e) {
-                // Fail silently if Web Audio is unsupported
+                
             }
         }
 
         if (!this.ctx) return null;
 
-        // Resume if suspended, but return context immediately so scheduling isn't blocked
+        
         if (this.ctx.state === 'suspended') {
             this.ctx.resume().catch(() => {});
         }
         return this.ctx;
     },
 
-    // Play a creamy typewriter keyboard sound
+    
     playCreamySwitch() {
         const context = this.getContext(false);
         if (!context) return;
@@ -116,20 +137,20 @@ const SoundEngine = {
         try {
             const now = context.currentTime;
 
-            // 1. Warm mechanical thock sound (Triangle wave)
+            
             const osc = context.createOscillator();
             const gainNode = context.createGain();
             osc.type = 'triangle';
             osc.frequency.setValueAtTime(180, now);
             osc.frequency.exponentialRampToValueAtTime(110, now + 0.04);
 
-            gainNode.gain.setValueAtTime(0.06, now); // Very quiet
+            gainNode.gain.setValueAtTime(0.06, now); 
             gainNode.gain.exponentialRampToValueAtTime(0.001, now + 0.04);
 
             osc.connect(gainNode);
             gainNode.connect(context.destination);
 
-            // 2. Muffled plastic shell resonance (Filtered noise)
+            
             const bufferSize = Math.floor(context.sampleRate * 0.025);
             if (bufferSize > 0) {
                 const buffer = context.createBuffer(1, bufferSize, context.sampleRate);
@@ -142,10 +163,10 @@ const SoundEngine = {
 
                 const filter = context.createBiquadFilter();
                 filter.type = 'lowpass';
-                filter.frequency.setValueAtTime(280, now); // Muffled high frequencies
+                filter.frequency.setValueAtTime(280, now); 
 
                 const noiseGain = context.createGain();
-                noiseGain.gain.setValueAtTime(0.02, now); // Subtle tick texture
+                noiseGain.gain.setValueAtTime(0.02, now); 
                 noiseGain.gain.exponentialRampToValueAtTime(0.001, now + 0.025);
 
                 noise.connect(filter);
@@ -159,26 +180,26 @@ const SoundEngine = {
             osc.start(now);
             osc.stop(now + 0.04);
         } catch (e) {
-            // Fail silently
+            
         }
     },
 
-    // Play a retro glitch click sound
+    
     playClack() {
-        const context = this.getContext(true); // Always force initialization on direct user click
+        const context = this.getContext(true); 
         if (!context) return;
 
         try {
             const now = context.currentTime;
 
-            // Pulse 1: Short high pitch retro chirp (sine wave)
+            
             const osc1 = context.createOscillator();
             const gain1 = context.createGain();
             osc1.type = 'sine';
             osc1.frequency.setValueAtTime(1200, now);
             osc1.frequency.exponentialRampToValueAtTime(400, now + 0.015);
 
-            gain1.gain.setValueAtTime(0.07, now); // Quiet, retro level
+            gain1.gain.setValueAtTime(0.07, now); 
             gain1.gain.exponentialRampToValueAtTime(0.001, now + 0.015);
 
             osc1.connect(gain1);
@@ -186,7 +207,7 @@ const SoundEngine = {
             osc1.start(now);
             osc1.stop(now + 0.015);
 
-            // Pulse 2: Glitchy double trigger chirp (square wave, slightly delayed)
+            
             const osc2 = context.createOscillator();
             const gain2 = context.createGain();
             osc2.type = 'square';
@@ -201,11 +222,11 @@ const SoundEngine = {
             osc2.start(now + 0.01);
             osc2.stop(now + 0.03);
         } catch (e) {
-            // Fail silently
+            
         }
     },
 
-    // Play a section scroll swoosh sound
+    
     playSwoosh() {
         const context = this.getContext(false);
         if (!context) return;
@@ -228,7 +249,7 @@ const SoundEngine = {
             filter.frequency.exponentialRampToValueAtTime(200, context.currentTime + 0.3);
 
             const gain = context.createGain();
-            // Richer, more prominent swoosh sound (volume set to 0.5)
+            
             gain.gain.setValueAtTime(0.001, context.currentTime);
             gain.gain.exponentialRampToValueAtTime(0.5, context.currentTime + 0.1);
             gain.gain.exponentialRampToValueAtTime(0.001, context.currentTime + 0.3);
@@ -239,17 +260,17 @@ const SoundEngine = {
 
             noise.start(context.currentTime);
         } catch (e) {
-            // Fail silently
+            
         }
     }
 };
 
-// Global interaction triggers to unlock audio context in the capture phase (before element handlers)
+
 const unlockAudioEvents = ['mousedown', 'touchstart', 'pointerdown', 'keydown', 'click'];
 function unlockAudioEngine() {
     hasInteracted = true;
     const ctx = SoundEngine.getContext(true);
-    // Remove unlock listeners as long as context is successfully instantiated
+    
     if (ctx) {
         unlockAudioEvents.forEach(evt => {
             document.removeEventListener(evt, unlockAudioEngine, { capture: true });
@@ -260,28 +281,28 @@ unlockAudioEvents.forEach(evt => {
     document.addEventListener(evt, unlockAudioEngine, { capture: true, passive: true });
 });
 
-// Short-hand helper functions to match callers in other parts of script.js
+
 function playCreamySwitch() { SoundEngine.playCreamySwitch(); }
 function playClack() { SoundEngine.playClack(); }
 function playSwoosh() { SoundEngine.playSwoosh(); }
 
-// Attach audio events to normal UI elements (only clicks, hover sounds removed)
+
 hoverables.forEach(el => {
     el.addEventListener('click', playClack);
 });
 
-// --- Draggable Variables ---
+
 const terminalTriggerEl = document.getElementById('terminal-trigger');
 const terminalHeader = document.getElementById('terminal-header');
 let isDragging = false, startX, startY, initialX = 0, initialY = 0, currentX = 0, currentY = 0;
 
-// --- 3. Mac Terminal Boot Sequence & DVD Bounce ---
+
 const bootScreen = document.getElementById('mac-boot-screen');
 const bootOutput = document.getElementById('boot-terminal-output');
 const mainContent = document.getElementById('horizontal-scroll-wrapper');
 
 let dvdAnimationId;
-let dvdSpeedX = 2; // Pixels per frame
+let dvdSpeedX = 2; 
 let dvdSpeedY = 2;
 
 function startDvdBounce() {
@@ -295,8 +316,8 @@ function startDvdBounce() {
 
         const rect = terminalTriggerEl.getBoundingClientRect();
         
-        // Calculate bounds relative to the centered flex position
-        // Boot screen is fixed inset-0, so it's window width/height
+        
+        
         const maxX = (window.innerWidth - rect.width) / 2;
         const maxY = (window.innerHeight - rect.height) / 2;
         
@@ -334,7 +355,7 @@ function stopDvdBounce() {
     if (dvdAnimationId) {
         cancelAnimationFrame(dvdAnimationId);
     }
-    // Snap back to center
+    
     currentX = 0;
     currentY = 0;
     initialX = 0;
@@ -344,10 +365,16 @@ function stopDvdBounce() {
     }
 }
 
-window.addEventListener('load', () => {
-    // Skip boot sequence if already completed in this session
-    if (sessionStorage.getItem('bootComplete') === 'true') {
+let bootSkipped = false;
+// Shows the site without the boot animation (repeat visit, skip button, Esc, or reduced motion).
+function revealSiteNow() {
+        bootSkipped = true;
         initialLoadComplete = true;
+        stopDvdBounce();
+        if (terminalTriggerEl) terminalTriggerEl.style.display = 'none';
+        const editorTarget = document.getElementById('code-editor-trigger');
+        if (editorTarget) editorTarget.style.visibility = 'visible';
+        sessionStorage.setItem('bootComplete', 'true');
         const bootScreen = document.getElementById('mac-boot-screen');
         const mainContent = document.getElementById('horizontal-scroll-wrapper');
         const sidebar = document.getElementById('sidebar');
@@ -368,7 +395,7 @@ window.addEventListener('load', () => {
             collapseBtn.classList.add('opacity-100');
         }
         
-        // Scroll to hash immediately on load if present
+        
         if (window.location.hash) {
             const targetElement = document.querySelector(window.location.hash);
             if (targetElement) {
@@ -376,10 +403,21 @@ window.addEventListener('load', () => {
             }
         }
         updateActiveSection();
+}
+
+const bootSkipBtn = document.getElementById('boot-skip-btn');
+if (bootSkipBtn) bootSkipBtn.addEventListener('click', revealSiteNow);
+document.addEventListener('keydown', (e) => {
+    if (e.key === 'Escape' && !bootSkipped && bootScreen && bootScreen.style.display !== 'none') revealSiteNow();
+});
+
+window.addEventListener('load', () => {
+    if (sessionStorage.getItem('bootComplete') === 'true' || prefersReducedMotion) {
+        revealSiteNow();
         return;
     }
 
-    // Start the DVD bounce animation!
+    
     startDvdBounce();
     
     const command = "sudo update parth's portfolio";
@@ -389,18 +427,20 @@ window.addEventListener('load', () => {
     
     setTimeout(() => {
         function typeChar() {
+            if (bootSkipped) return;
             if (i < command.length) {
                 tw.textContent += command.charAt(i);
-                // Play creamy switch click sound on every non-space keypress
+                
                 if (command.charAt(i) !== ' ') {
                     playCreamySwitch();
                 }
                 i++;
-                // Natural typing delay with random human-like variation (average ~120ms)
+                
                 const delay = 90 + Math.random() * 60;
                 setTimeout(typeChar, delay);
             } else {
                 setTimeout(() => {
+                    if (bootSkipped) return;
                     playClack();
                     cursorBlink.style.display = 'none'; 
                     bootOutput.style.display = 'flex';
@@ -413,19 +453,19 @@ window.addEventListener('load', () => {
                     `;
 
                     setTimeout(() => {
-                        // --- Morph Transition: Boot Terminal to Home Page Editor ---
+                        if (bootSkipped) return;
                         if (dvdAnimationId) {
                             cancelAnimationFrame(dvdAnimationId);
                         }
                         isDragging = false;
 
-                        // 1. Measure start and target positions
+                        
                         const startRect = terminalTriggerEl.getBoundingClientRect();
                         const targetEl = document.getElementById('code-editor-trigger');
                         const targetRect = targetEl ? targetEl.getBoundingClientRect() : null;
 
                         if (targetRect) {
-                            // 2. Hide boot logs and show code editor UI inside the boot terminal
+                            
                             const terminalBodyEl = document.getElementById('boot-terminal-body');
                             const bootEditorEl = document.getElementById('boot-editor-view');
                             const terminalTitleEl = document.getElementById('boot-terminal-title');
@@ -439,10 +479,10 @@ window.addEventListener('load', () => {
                                 terminalTitleEl.textContent = 'parth.ts';
                             }
 
-                            // 3. Move terminal to body so it does not fade out with its parent overlay
+                            
                             document.body.appendChild(terminalTriggerEl);
 
-                            // 4. Pin boot terminal to current viewport coordinates
+                            
                             terminalTriggerEl.style.position = 'fixed';
                             terminalTriggerEl.style.margin = '0';
                             terminalTriggerEl.style.transform = 'none';
@@ -453,10 +493,10 @@ window.addEventListener('load', () => {
                             terminalTriggerEl.style.zIndex = '1000';
                             terminalTriggerEl.style.willChange = 'left, top, width, height, border-radius';
                             
-                            // Force reflow
+                            
                             terminalTriggerEl.offsetHeight;
 
-                            // 5. Smoothly transition position, size, and border-radius to match target
+                            
                             terminalTriggerEl.style.transition = 'all 1.0s cubic-bezier(0.16, 1, 0.3, 1)';
                             terminalTriggerEl.style.left = targetRect.left + 'px';
                             terminalTriggerEl.style.top = targetRect.top + 'px';
@@ -464,15 +504,15 @@ window.addEventListener('load', () => {
                             terminalTriggerEl.style.height = targetRect.height + 'px';
                             terminalTriggerEl.style.borderRadius = '0px';
 
-                            // Hide the real target temporarily so there's no layout flashing
+                            
                             targetEl.style.visibility = 'hidden';
                         }
 
-                        // 6. Fade out the boot overlay backdrop
+                        
                         bootScreen.style.transition = 'opacity 1.0s cubic-bezier(0.16, 1, 0.3, 1)';
                         bootScreen.style.opacity = '0';
 
-                        // 7. Animate main layout appearance
+                        
                         document.body.classList.remove('h-screen', 'overflow-hidden');
                         if (mainContent) {
                             mainContent.classList.remove('opacity-0');
@@ -489,14 +529,15 @@ window.addEventListener('load', () => {
                             collapseBtn.classList.add('opacity-100');
                         }
 
-                        // 8. Cleanup and reveal actual interactive homepage card
+                        
                         setTimeout(() => {
+                            if (bootSkipped) return;
                             bootScreen.style.display = 'none';
                             if (targetEl) {
                                 targetEl.style.visibility = 'visible';
                             }
                             
-                            // Hide the boot terminal window and clean up styles
+                            
                             terminalTriggerEl.style.display = 'none';
                             terminalTriggerEl.style.position = '';
                             terminalTriggerEl.style.top = '';
@@ -509,18 +550,18 @@ window.addEventListener('load', () => {
                             terminalTriggerEl.style.borderRadius = '';
                             terminalTriggerEl.style.willChange = '';
                             
-                            // Mark boot complete in sessionStorage
+                            
                             sessionStorage.setItem('bootComplete', 'true');
                         }, 1000);
-                    }, 1000); // Show boot output for 1000ms before starting morph
-                }, 340); // Pause briefly after typing before showing boot output
+                    }, 1000); 
+                }, 340); 
             }
         }
-        typeChar(); // Start typing
-    }, 500); // Start typing very quickly (500ms)
+        typeChar(); 
+    }, 500); 
 });
 
-// --- Draggable Terminal Window ---
+
 if(terminalHeader) {
     terminalHeader.addEventListener('mousedown', (e) => {
         isDragging = true;
@@ -570,7 +611,7 @@ if(terminalHeader) {
     document.addEventListener('touchend', stopDrag, { passive: true });
 }
 
-// --- Scroll Reveal Animation ---
+
 const revealElements = document.querySelectorAll('.reveal');
 const revealCallback = (entries, observer) => {
     entries.forEach(entry => {
@@ -590,12 +631,12 @@ const revealCallback = (entries, observer) => {
 
 const revealObserver = new IntersectionObserver(revealCallback, {
     threshold: 0.1,
-    rootMargin: "0px" // Default viewport triggering works best for translated elements
+    rootMargin: "0px" 
 });
 
 revealElements.forEach(el => revealObserver.observe(el));
 
-// Counter Animation logic (with Decryption Scramble Effect)
+
 function animateCounter(element) {
     const target = parseFloat(element.getAttribute('data-target'));
     const isDecimal = element.getAttribute('data-decimal') === 'true';
@@ -620,7 +661,7 @@ function animateCounter(element) {
             return;
         }
 
-        // Display scrambled version of the current number
+        
         let displayStr = "";
         let currentStr = isDecimal ? current.toFixed(1) : Math.floor(current).toString();
         
@@ -628,7 +669,7 @@ function animateCounter(element) {
             if (currentStr[i] === '.') {
                 displayStr += '.';
             } else {
-                // 30% chance to show a scrambled character instead of the real one during counting
+                
                 if (Math.random() < 0.3) {
                     displayStr += scrambleChars[Math.floor(Math.random() * scrambleChars.length)];
                 } else {
@@ -646,7 +687,7 @@ function animateCounter(element) {
     }, step);
 }
 
-// Copy Email Tooltip
+
 function copyEmail() {
     const email = "parthsharmaro2@gmail.com";
     navigator.clipboard.writeText(email).then(() => {
@@ -660,7 +701,7 @@ function copyEmail() {
     });
 }
 
-// --- Sidebar Collapse ---
+
 const collapseBtn = document.getElementById('sidebar-collapse-btn');
 const sidebarArrow = document.getElementById('sidebar-arrow');
 let isSidebarCollapsed = false;
@@ -669,22 +710,26 @@ if (collapseBtn) {
     collapseBtn.addEventListener('click', () => {
         const root = document.documentElement;
         if (!isSidebarCollapsed) {
-            // Collapse
+            
             root.style.setProperty('--sidebar-width', '80px');
             sidebarArrow.style.transform = 'rotate(180deg)';
             document.body.classList.add('is-collapsed');
             isSidebarCollapsed = true;
+            collapseBtn.setAttribute('aria-expanded', 'false');
+            collapseBtn.setAttribute('aria-label', 'Expand sidebar');
         } else {
-            // Expand
+            
             root.style.setProperty('--sidebar-width', '220px');
             sidebarArrow.style.transform = 'rotate(0deg)';
             document.body.classList.remove('is-collapsed');
             isSidebarCollapsed = false;
+            collapseBtn.setAttribute('aria-expanded', 'true');
+            collapseBtn.setAttribute('aria-label', 'Collapse sidebar');
         }
     });
 }
 
-// --- 5. Logo Typing & Color Cycling ---
+
 const logoTextEl = document.getElementById('logo-text');
 const logoContainer = document.getElementById('logo-container');
 if (logoTextEl && logoContainer) {
@@ -696,7 +741,7 @@ if (logoTextEl && logoContainer) {
         logoTextEl.textContent = "";
         let charIndex = 0;
         
-        // Change color
+        
         logoContainer.classList.remove(...colors);
         logoContainer.classList.add(colors[colorIndex]);
         colorIndex = (colorIndex + 1) % colors.length;
@@ -707,31 +752,31 @@ if (logoTextEl && logoContainer) {
                 charIndex++;
             } else {
                 clearInterval(typeInterval);
-                // Wait a few seconds, then delete and re-type
+                
                 setTimeout(() => {
                     const deleteInterval = setInterval(() => {
                         if (logoTextEl.textContent.length > 0) {
                             logoTextEl.textContent = logoTextEl.textContent.slice(0, -1);
                         } else {
                             clearInterval(deleteInterval);
-                            setTimeout(typeLogo, 500); // Wait 0.5s before typing next
+                            setTimeout(typeLogo, 500); 
                         }
-                    }, 50); // fast delete
-                }, 4000); // stay visible for 4s
+                    }, 50); 
+                }, 4000); 
             }
-        }, 150); // type speed
+        }, 150); 
     }
     
-    // Start after boot sequence
+    
     setTimeout(typeLogo, 3000);
 }
 
-// --- Section Scroll Sound (Swoosh) & Navigation Highlight ---
+
 let initialLoadComplete = false;
 setTimeout(() => { 
     initialLoadComplete = true; 
     
-    // If there's a hash in the URL on load, scroll to that section
+    
     if (window.location.hash) {
         const targetElement = document.querySelector(window.location.hash);
         if (targetElement) {
@@ -739,8 +784,8 @@ setTimeout(() => {
         }
     }
     
-    updateActiveSection(); // Run once after initial reveal animations finish
-}, 3500); // Wait for boot and reveal
+    updateActiveSection(); 
+}, 3500); 
 
 const navLinks = document.querySelectorAll('.nav-link');
 
@@ -751,13 +796,13 @@ function updateActiveSection() {
     let activeSection = null;
     
     if (window.innerWidth >= 768) {
-        // Desktop horizontal scrolling
+        
         const isCollapsed = document.body.classList.contains('is-collapsed');
         const sidebarWidthVar = getComputedStyle(document.documentElement).getPropertyValue('--sidebar-width').trim();
         const sidebarWidth = isCollapsed ? 80 : (parseInt(sidebarWidthVar) || 220);
         
         const viewportWidth = window.innerWidth;
-        // The active area is the space to the right of the sidebar: [sidebarWidth, viewportWidth]
+        
         const activeCenter = sidebarWidth + (viewportWidth - sidebarWidth) / 2;
         
         let minDistance = Infinity;
@@ -772,7 +817,7 @@ function updateActiveSection() {
             }
         });
     } else {
-        // Mobile vertical scrolling
+        
         const activeCenter = window.innerHeight / 2;
         
         let minDistance = Infinity;
@@ -810,15 +855,31 @@ function updateActiveSection() {
     }
 }
 
-// Attach listeners for scroll, resize, pageshow (history.back), and hashchange
+
 if (scrollWrapper) {
     scrollWrapper.addEventListener('scroll', updateActiveSection, { passive: true });
 }
 window.addEventListener('resize', updateActiveSection, { passive: true });
+
+// Arrow keys / Page Up / Page Down move between sections on desktop.
+document.addEventListener('keydown', (e) => {
+    if (window.innerWidth < 768 || e.altKey || e.ctrlKey || e.metaKey) return;
+    if (e.target.closest && e.target.closest('input, textarea, select, [contenteditable="true"]')) return;
+    if (bootScreen && bootScreen.style.display !== 'none') return;
+    const dir = { ArrowRight: 1, PageDown: 1, ArrowLeft: -1, PageUp: -1 }[e.key];
+    if (!dir) return;
+    const sections = [...document.querySelectorAll('.horizontal-section')];
+    const active = document.querySelector('.nav-link.active-nav-link');
+    const idx = Math.max(0, sections.findIndex(sec => active && active.getAttribute('href') === '#' + sec.id));
+    const next = sections[Math.min(sections.length - 1, Math.max(0, idx + dir))];
+    e.preventDefault();
+    next.scrollIntoView({ behavior: prefersReducedMotion ? 'auto' : 'smooth' });
+    history.replaceState(null, '', '#' + next.id);
+});
 window.addEventListener('pageshow', updateActiveSection);
 window.addEventListener('hashchange', updateActiveSection);
 
-// Intercept clicks on nav links and logo to ensure scrolling works even if hash is unchanged
+
 const clickableLinks = document.querySelectorAll('.nav-link, #logo-container');
 clickableLinks.forEach(link => {
     link.addEventListener('click', (e) => {
@@ -835,10 +896,10 @@ clickableLinks.forEach(link => {
     });
 });
 
-// Run initial check
+
 updateActiveSection();
 
-// --- 6. Code Editor Tab Switching ---
+
 const editorCode = document.getElementById('editor-code-content');
 const editorLines = document.getElementById('editor-line-numbers');
 const editorActiveTitle = document.getElementById('editor-active-file-title');
@@ -857,13 +918,15 @@ const fileContents = {
     },
     'skills.md': {
         language: 'Markdown',
-        lines: 6,
+        lines: 8,
         code: `<span class="text-pink"># Core Capabilities</span>
 
-<span class="text-orange">*</span> <span class="text-blue">AI/ML</span>: PyTorch, TensorFlow, OpenCV
-<span class="text-orange">*</span> <span class="text-blue">Web</span>: ReactJS, NodeJS, Tailwind
-<span class="text-orange">*</span> <span class="text-blue">Data</span>: MongoDB, NumPy, REST APIs
-<span class="text-orange">*</span> <span class="text-blue">Ops</span>: Docker, Git, Linux/Bash`
+<span class="text-orange">*</span> <span class="text-blue">Languages</span>: Python, Java, JavaScript
+<span class="text-orange">*</span> <span class="text-blue">AI/ML</span>: TensorFlow, Keras, OpenCV, Scikit-learn, Prompt Engineering
+<span class="text-orange">*</span> <span class="text-blue">Data</span>: NumPy, Pandas, Matplotlib, MongoDB
+<span class="text-orange">*</span> <span class="text-blue">Web</span>: React.js, Node.js, HTML5, CSS3, Tailwind CSS
+<span class="text-orange">*</span> <span class="text-blue">Tools</span>: Git, GitHub, VS Code, IntelliJ IDEA, Vercel, Claude Code
+<span class="text-orange">*</span> <span class="text-blue">Design</span>: Figma, Streamlit, Tkinter, Photoshop, Premiere Pro, DaVinci Resolve, GIMP`
     },
     'research.md': {
         language: 'Markdown',
@@ -882,21 +945,21 @@ if (codeTabs.length > 0 && editorCode && editorLines && editorActiveTitle) {
             const file = tab.getAttribute('data-file');
             if (!fileContents[file]) return;
             
-            // Audio feedback
+            
             if (typeof playClack === 'function') {
                 playClack();
             }
             
-            // Update active states on tabs
+            
             codeTabs.forEach(t => {
                 t.classList.remove('active');
             });
             tab.classList.add('active');
             
-            // Update Title
+            
             editorActiveTitle.textContent = file;
             
-            // Update Line Numbers
+            
             const lineCount = fileContents[file].lines;
             let lineHTML = '';
             for (let i = 1; i <= lineCount; i++) {
@@ -904,21 +967,21 @@ if (codeTabs.length > 0 && editorCode && editorLines && editorActiveTitle) {
             }
             editorLines.innerHTML = lineHTML;
             
-            // Update Code Content
+            
             editorCode.innerHTML = `<code class="language-${fileContents[file].language.toLowerCase()}">${fileContents[file].code}</code>`;
         });
     });
 }
 
-// --- 7. Tilt Card 3D Hover Effect ---
+
 const tiltCards = document.querySelectorAll('.tilt-card');
 if (window.matchMedia('(hover: hover)').matches) {
     tiltCards.forEach(card => {
-        // Initial transition for snappy return
+        
         card.style.transition = 'transform 0.4s cubic-bezier(0.16, 1, 0.3, 1), box-shadow 0.2s';
         
         card.addEventListener('mousemove', (e) => {
-            // Reduce transition for responsive mouse tracking
+            
             card.style.transition = 'transform 0.1s ease, box-shadow 0.2s';
             
             const rect = card.getBoundingClientRect();
@@ -928,22 +991,22 @@ if (window.matchMedia('(hover: hover)').matches) {
             const centerX = rect.width / 2;
             const centerY = rect.height / 2;
             
-            // Calculate tilt amounts (max 8 degrees)
+            
             const tiltX = ((y - centerY) / centerY) * -8; 
             const tiltY = ((x - centerX) / centerX) * 8;
             
-            card.style.transform = `perspective(1000px) rotateX(${tiltX}deg) rotateY(${tiltY}deg) scale3d(1.25, 1.25, 1.25)`;
+            card.style.transform = `perspective(1000px) rotateX(${tiltX}deg) rotateY(${tiltY}deg) scale3d(1.1, 1.1, 1.1)`;
         });
         
         card.addEventListener('mouseleave', () => {
-            // Restore smooth transition for return to rest
+            
             card.style.transition = 'transform 0.4s cubic-bezier(0.16, 1, 0.3, 1), box-shadow 0.2s';
             card.style.transform = `perspective(1000px) rotateX(0deg) rotateY(0deg) scale3d(1, 1, 1)`;
         });
     });
 }
 
-// --- 8. Flipbook Initialization ---
+
 document.addEventListener('DOMContentLoaded', function() {
     const bookEl = document.getElementById('research-book');
     if (bookEl && typeof St !== 'undefined' && St.PageFlip) {
@@ -952,8 +1015,8 @@ document.addEventListener('DOMContentLoaded', function() {
         const minH = isMobileSize ? 380 : 420;
 
         const pageFlip = new St.PageFlip(bookEl, {
-            width: 500, // base page width
-            height: 700, // base page height
+            width: 500, 
+            height: 700, 
             size: "stretch",
             minWidth: minW,
             maxWidth: 600,
@@ -961,14 +1024,14 @@ document.addEventListener('DOMContentLoaded', function() {
             maxHeight: 800,
             maxShadowOpacity: 0.5,
             showCover: true,
-            mobileScrollSupport: false, // disable scrolling on flip book
-            usePortrait: true // fallback to portrait mode on narrow screens (1 page)
+            mobileScrollSupport: false, 
+            usePortrait: true 
         });
 
         const pages = document.querySelectorAll('.flip-book .page');
         pageFlip.loadFromHTML(pages);
 
-        // Controls
+        
         const btnPrev = document.getElementById('btn-prev');
         const btnNext = document.getElementById('btn-next');
         const pageCurrent = document.getElementById('page-current');
@@ -986,32 +1049,32 @@ document.addEventListener('DOMContentLoaded', function() {
         }
 
         pageFlip.on('flip', (e) => {
-            // Update page number
+            
             if (pageCurrent) {
                 pageCurrent.textContent = e.data + 1;
             }
             
-            // Center the book when closed (on first or last page)
+            
             const orientation = pageFlip.getOrientation();
             const totalPages = pageFlip.getPageCount();
             if (orientation === 'landscape') {
                 if (e.data === 0) {
-                    // Closed on front cover
+                    
                     bookEl.style.transform = 'translateX(-25%)';
                 } else if (e.data === totalPages - 1) {
-                    // Closed on back cover
+                    
                     bookEl.style.transform = 'translateX(25%)';
                 } else {
-                    // Open (2-page spread)
+                    
                     bookEl.style.transform = 'translateX(0)';
                 }
             } else {
-                // Portrait mode: keep centered
+                
                 bookEl.style.transform = 'translateX(0)';
             }
         });
 
-        // Initialize centering state on load
+        
         setTimeout(() => {
             const orientation = pageFlip.getOrientation();
             if (orientation === 'landscape') {
@@ -1021,9 +1084,47 @@ document.addEventListener('DOMContentLoaded', function() {
             }
         }, 100);
 
-        // Set total pages
+        
         if (pageTotal) {
             pageTotal.textContent = pageFlip.getPageCount();
         }
     }
 });
+
+
+// Live GitHub stats in Summary (public API, cached per session to respect the 60 req/hour limit).
+(async function loadGithubStats() {
+    const box = document.getElementById('github-stats');
+    if (!box) return;
+    let stats;
+    try {
+        stats = JSON.parse(sessionStorage.getItem('ghStats') || 'null');
+    } catch { stats = null; }
+    if (!stats) {
+        try {
+            const res = await fetch('https://api.github.com/users/Pogth/repos?per_page=100&sort=pushed');
+            if (!res.ok) return;
+            const repos = (await res.json()).filter(r => !r.fork);
+            const langs = {};
+            // Markup-only repos would always win, so count programming languages only.
+            repos.forEach(r => {
+                const lang = r.language === 'Jupyter Notebook' ? 'Python' : r.language;
+                if (lang && !['HTML', 'CSS'].includes(lang)) langs[lang] = (langs[lang] || 0) + 1;
+            });
+            stats = {
+                repos: repos.length,
+                stars: repos.reduce((n, r) => n + r.stargazers_count, 0),
+                lang: Object.entries(langs).sort((a, b) => b[1] - a[1]).slice(0, 2).map(e => e[0]).join(' / ') || '—',
+                pushed: repos[0]?.pushed_at || null,
+            };
+            sessionStorage.setItem('ghStats', JSON.stringify(stats));
+        } catch { return; }
+    }
+    document.getElementById('gh-repos').textContent = stats.repos;
+    document.getElementById('gh-stars').textContent = stats.stars;
+    document.getElementById('gh-lang').textContent = stats.lang.toUpperCase();
+    document.getElementById('gh-push').textContent = stats.pushed
+        ? new Date(stats.pushed).toLocaleDateString('en-GB', { day: '2-digit', month: 'short', year: 'numeric' }).toUpperCase()
+        : '—';
+    box.hidden = false;
+})();
