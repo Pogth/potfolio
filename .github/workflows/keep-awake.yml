@@ -1,0 +1,23 @@
+# Pings the free Render demos so visitors don't wait a minute for them to wake up.
+# Only during the day: Render's free plan has 750 instance hours a month for all
+# services, and two services awake 24/7 would use ~1,490.
+# 04:00-13:59 UTC = 09:30-19:30 IST, about 620 hours a month for both.
+name: Keep demos awake
+
+on:
+  schedule:
+    - cron: "*/10 4-13 * * *"
+  workflow_dispatch:
+
+jobs:
+  ping:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - name: Ping Render services
+        run: |
+          for url in \
+            https://appointy-api-1t3y.onrender.com/api/doctor/list \
+            https://chat-app-cdvo.onrender.com/; do
+            curl -s -o /dev/null -m 90 -w "%{http_code} $url\n" "$url" || echo "failed $url"
+          done
